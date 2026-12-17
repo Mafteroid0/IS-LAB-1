@@ -10,6 +10,8 @@ server:
 app:
   # Логины администраторов (через запятую): видят историю импорта всех пользователей.
   admins: ${APP_ADMINS:}
+  cache:
+    stats-logging-enabled: ${APP_CACHE_STATS_LOGGING:false}
 
 spring:
   application:
@@ -49,12 +51,20 @@ spring:
     hibernate:
       ddl-auto: validate
     properties:
-      jakarta.persistence.sharedCache.mode: NONE
-      hibernate.cache.use_second_level_cache: false
+      jakarta.persistence.sharedCache.mode: ENABLE_SELECTIVE
+      hibernate.cache.use_second_level_cache: true
       hibernate.cache.use_query_cache: false
+      hibernate.generate_statistics: true
+      hibernate.session.events.log: false
+      hibernate.cache.region.factory_class: org.infinispan.hibernate.cache.v62.InfinispanRegionFactory
+      hibernate.cache.infinispan.cfg: infinispan.xml
   flyway:
     schemas: ${DB_SCHEMA:public}
     locations: classpath:db/migration
     baseline-on-migrate: false
     clean-disabled: true
     validate-migration-naming: true
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: OFF

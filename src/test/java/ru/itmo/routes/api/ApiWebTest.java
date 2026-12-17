@@ -16,6 +16,8 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.mock.web.MockMultipartFile;
+import ru.itmo.routes.cache.L2CacheStatsService;
+import ru.itmo.routes.dto.Views.CacheStatsView;
 import ru.itmo.routes.dto.Views.ImportView;
 import ru.itmo.routes.error.ConflictException;
 import ru.itmo.routes.error.ImportRejectedException;
@@ -44,7 +46,8 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {RouteController.class, AuthController.class, StateController.class, ImportController.class},
+@WebMvcTest(controllers = {RouteController.class, AuthController.class, StateController.class, ImportController.class,
+        CacheController.class},
         properties = "app.admins=admin")
 @Import({SecurityConfig.class, AccountUserDetailsService.class, Roles.class})
 @ImportAutoConfiguration(MessageSourceAutoConfiguration.class)
@@ -55,6 +58,7 @@ class ApiWebTest {
     @MockitoBean WriteCoordinator changes;
     @MockitoBean AccountRepository accounts;
     @MockitoBean ImportService imports;
+    @MockitoBean L2CacheStatsService cacheStats;
 
     private static MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {
         return request.header("X-Requested-With", "RouteLab").contentType(MediaType.APPLICATION_JSON).content(body);
@@ -277,5 +281,29 @@ class ApiWebTest {
         when(changes.revision()).thenReturn("12");
         mvc.perform(get("/api/state")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.revision").value("12"));
+    }
+
+    @Test
+    @WithMockUser
+    void togglesL2CacheStatisticsLoggingAndValidatesInput() throws Exception {
+        when(cacheStats.status()).thenReturn(new CacheStatsView(false, 5, 2, 2));
+        mvc.perform(get("/api/cache/logging"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(false))
+                .andExpect(jsonPath("$.hits").value(5))
+                .andExpect(jsonPath("$.misses").value(2));
+
+        when(cacheStats.setLoggingEnabled(true)).thenReturn(new CacheStatsView(true, 5, 2, 2));
+        mvc.perform(json(put("/api/cache/logging"), "{\"enabled\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true));
+        verify(cacheStats).setLoggingEnabled(true);
+
+        mvc.perform(json(put("/api/cache/logging"), "{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.enabled").value("Поле обязательно"));
+
+        mvc.perform(put("/api/cache/logging").contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(status().isForbidden());
     }
 }

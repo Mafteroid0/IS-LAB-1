@@ -44,4 +44,8 @@ public final class Views {
                     value.getAddedCount(), value.getMessage(), value.getCreatedAt().toString());
         }
     }
+
+    /** Состояние логирования и накопленная статистика L2 JPA Cache. */
+    public record CacheStatsView(boolean enabled, long hits, long misses, long puts) {
+    }
 }
