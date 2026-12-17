@@ -12,6 +12,7 @@ button:hover { filter: brightness(.93); }
 button:disabled { opacity: .45; cursor: default; }
 button.secondary { color: #334155; background: white; border-color: var(--border); }
 button.plain { color: #526479; background: transparent; }
+button.plain.active-toggle { color: var(--accent); background: #e5f2ed; }
 button.danger { background: #b63e42; }
 button.link { color: var(--accent); background: transparent; padding: 3px 5px; }
 input, select { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 6px; background: white; padding: 9px 11px; color: #203044; }

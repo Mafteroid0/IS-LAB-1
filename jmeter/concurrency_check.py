@@ -31,6 +31,15 @@ class Client:
             text = e.read().decode()
             return e.code, (json.loads(text) if text else None)
 
+    def call_raw(self, method, path):
+        req = urllib.request.Request(BASE + path, method=method)
+        req.add_header('X-Requested-With', 'RouteLab')
+        try:
+            with self.opener.open(req, timeout=30) as r:
+                return r.status, r.read().decode(), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode(), dict(e.headers)
+
     def upload(self, content):
         b = '----b' + RUN
         raw = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="r.json"\r\n'
@@ -180,6 +189,33 @@ def writer(i):
     return bad
 res = race(4, lambda i: reader(i) if i < 2 else writer(i))
 check('concurrent reads/writes stay consistent', sum(res) == 0, res)
+
+# 7. MinIO stored import file download, access control, and L2 cache statistics
+ok_row = next(h for h in ha if h['status'] == 'SUCCESS')
+fail_row = next(h for h in ha if h['status'] == 'FAILED')
+check('successful import exposes downloadable file metadata',
+      ok_row.get('fileAvailable') is True and ok_row.get('fileName') == 'r.json', ok_row)
+check('failed imports never expose downloadable file',
+      all(not h.get('fileAvailable') for h in ha if h['status'] == 'FAILED'))
+dl_status, dl_body, dl_headers = a.call_raw('GET', f"/imports/{ok_row['id']}/file")
+check('owner downloads exact uploaded JSON from MinIO', dl_status == 200 and dl_body == good, dl_status)
+adm_dl_status, adm_dl_body, _ = boss.call_raw('GET', f"/imports/{ok_row['id']}/file")
+check('admin downloads any user import file from MinIO', adm_dl_status == 200 and adm_dl_body == good, adm_dl_status)
+foreign_dl_status, _, _ = b.call_raw('GET', f"/imports/{ok_row['id']}/file")
+check('other regular user cannot download foreign import file (404)', foreign_dl_status == 404, foreign_dl_status)
+failed_dl_status, _, _ = a.call_raw('GET', f"/imports/{fail_row['id']}/file")
+check('failed import has no downloadable file (404)', failed_dl_status == 404, failed_dl_status)
+
+c_on_status, c_on = a.call('PUT', '/cache/logging', {'enabled': True})
+probe = a.call('POST', '/routes', {'name': f'cache-probe-{RUN}', 'coordinatesId': cid, 'toId': lid, 'distance': 7, 'rating': 3})[1]
+a.call('GET', f"/routes/{probe['id']}")
+before_hits = a.call('GET', '/cache/logging')[1]['hits']
+a.call('GET', f"/routes/{probe['id']}")
+after_hits = a.call('GET', '/cache/logging')[1]['hits']
+c_off_status, c_off = a.call('PUT', '/cache/logging', {'enabled': False})
+check('L2 cache AOP logging toggles and records cache hits',
+      c_on_status == 200 and c_on['enabled'] and after_hits > before_hits and c_off_status == 200 and not c_off['enabled'],
+      (before_hits, after_hits))
 
 print('FAILED:' if fails else 'ALL OK', fails)
 sys.exit(1 if fails else 0)
