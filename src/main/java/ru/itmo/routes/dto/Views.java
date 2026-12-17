@@ -36,12 +36,13 @@ public final class Views {
     public record Average(Double value) {
     }
 
-    /** Строка истории импорта; added заполнено только для успешных операций. */
+    /** Строка истории импорта; added и fileAvailable заполнены только для успешных операций. */
     public record ImportView(String id, String status, String username, Integer added, String message,
-                             String createdAt) {
+                             String createdAt, String fileName, boolean fileAvailable) {
         public static ImportView of(ImportRecord value) {
             return new ImportView(value.getId().toString(), value.getStatus(), value.getUsername(),
-                    value.getAddedCount(), value.getMessage(), value.getCreatedAt().toString());
+                    value.getAddedCount(), value.getMessage(), value.getCreatedAt().toString(),
+                    value.getFileName(), value.hasFile());
         }
     }
 

@@ -22,8 +22,10 @@ import ru.itmo.routes.dto.Views.ImportView;
 import ru.itmo.routes.error.ConflictException;
 import ru.itmo.routes.error.ImportRejectedException;
 import ru.itmo.routes.error.InvalidInputException;
+import ru.itmo.routes.error.StorageUnavailableException;
 import ru.itmo.routes.security.Roles;
 import ru.itmo.routes.service.ImportService;
+import ru.itmo.routes.storage.ImportStorage.StoredFile;
 import java.util.List;
 import java.util.Map;
 import ru.itmo.routes.error.ResourceNotFoundException;
@@ -208,28 +210,48 @@ class ApiWebTest {
     @Test
     @WithMockUser(username = "alice")
     void uploadsImportFileAndReturnsHistoryRow() throws Exception {
-        when(imports.run(eq("alice"), any())).thenReturn(
-                new ImportView("7", "SUCCESS", "alice", 3, null, "2026-01-01T00:00:00"));
+        when(imports.run(eq("alice"), eq("routes.json"), any())).thenReturn(
+                new ImportView("7", "SUCCESS", "alice", 3, null, "2026-01-01T00:00:00", "routes.json", true));
         mvc.perform(multipart("/api/imports").file(file("[]")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value("7"))
-                .andExpect(jsonPath("$.added").value(3));
+                .andExpect(jsonPath("$.added").value(3))
+                .andExpect(jsonPath("$.fileName").value("routes.json"))
+                .andExpect(jsonPath("$.fileAvailable").value(true));
     }
 
     @Test
     @WithMockUser(username = "alice")
     void reportsRejectedImportFieldsAndEmptyFile() throws Exception {
-        when(imports.run(eq("alice"), any())).thenThrow(new ImportRejectedException("Импорт отклонён",
+        when(imports.run(eq("alice"), eq("routes.json"), any())).thenThrow(new ImportRejectedException("Импорт отклонён",
                 Map.of("запись 2: name", "Укажите название маршрута")));
         mvc.perform(multipart("/api/imports").file(file("[{}]")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Импорт отклонён"))
                 .andExpect(jsonPath("$.fields['запись 2: name']").value("Укажите название маршрута"));
-        when(imports.run(eq("alice"), eq(new byte[0])))
+        when(imports.run(eq("alice"), eq("routes.json"), eq(new byte[0])))
                 .thenThrow(new InvalidInputException("Выберите непустой файл"));
         mvc.perform(multipart("/api/imports").file(file("")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Выберите непустой файл"));
+    }
+
+    @Test
+    @WithMockUser(username = "alice")
+    void downloadsImportFileAndMapsStorageUnavailabilityTo503() throws Exception {
+        when(imports.download(7L, "alice", false))
+                .thenReturn(new StoredFile("маршруты.json", "[{\"name\":\"A\"}]".getBytes()));
+        mvc.perform(get("/api/imports/7/file"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(header().string("Content-Disposition", containsString("attachment")))
+                .andExpect(content().string("[{\"name\":\"A\"}]"));
+
+        when(imports.download(8L, "alice", false))
+                .thenThrow(new StorageUnavailableException(new RuntimeException("minio offline")));
+        mvc.perform(get("/api/imports/8/file"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.message").value("Файловое хранилище временно недоступно"));
     }
 
     @Test
@@ -247,7 +269,7 @@ class ApiWebTest {
     @WithMockUser(username = "alice")
     void ordinaryUserAsksForOwnHistoryOnly() throws Exception {
         when(imports.history("alice", false, Long.MAX_VALUE)).thenReturn(List.of(
-                new ImportView("1", "FAILED", "alice", null, "ошибка", "2026-01-01T00:00:00")));
+                new ImportView("1", "FAILED", "alice", null, "ошибка", "2026-01-01T00:00:00", "routes.json", false)));
         mvc.perform(get("/api/imports")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].username").value("alice"))
                 .andExpect(jsonPath("$[0].added").doesNotExist());

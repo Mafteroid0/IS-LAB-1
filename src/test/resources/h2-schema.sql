@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS rl_import (
     username varchar(32) NOT NULL,
     status varchar(16) NOT NULL,
     added_count integer,
+    file_name varchar(255),
+    file_key varchar(255),
     message clob,
     created_at timestamp NOT NULL
 );

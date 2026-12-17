@@ -35,6 +35,7 @@ public final class ServiceErrors {
         List<Throwable> causes = causes(error);
         for (Throwable cause : causes) {
             if (cause instanceof BusinessException business) return business;
+            if (cause instanceof StorageUnavailableException storage) return storage;
             if (cause instanceof DatabaseException database) return database;
             if (cause instanceof ConstraintViolationException validation) return validation;
         }
