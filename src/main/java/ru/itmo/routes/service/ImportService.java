@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.cfg.CoercionInputShape;
 import com.fasterxml.jackson.databind.type.LogicalType;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
@@ -31,8 +33,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 /**
@@ -49,7 +49,7 @@ public class ImportService {
     private static final int MAX_FILENAME = 200;
     private static final String DEFAULT_FILENAME = "import.json";
     private static final String INTERNAL = "Внутренняя ошибка сервера";
-    private static final Logger LOG = Logger.getLogger(ImportService.class.getName());
+    private static final Logger LOG = LoggerFactory.getLogger(ImportService.class);
 
     private final ObjectMapper mapper;
     private final Validator validator;
@@ -142,7 +142,7 @@ public class ImportService {
 
         TwoPhaseParticipant storageParticipant = new TwoPhaseParticipant() {
             private boolean prepared;
-            private boolean promoted;
+            private boolean commitAttempted;
 
             @Override
             public String name() {
@@ -158,15 +158,15 @@ public class ImportService {
 
             @Override
             public void commit() {
+                commitAttempted = true;
                 storage.commit(stagingKey, finalKey);
-                promoted = true;
                 faultSettings.check(ImportFailStage.AFTER_STORAGE_COMMIT);
             }
 
             @Override
             public void rollback() {
-                if (prepared || promoted) {
-                    storage.rollback(stagingKey, promoted ? finalKey : null);
+                if (prepared || commitAttempted) {
+                    storage.rollback(stagingKey, commitAttempted ? finalKey : null);
                 }
             }
         };
@@ -309,17 +309,17 @@ public class ImportService {
         if (cause instanceof BusinessException) {
             message = describe(cause);
         } else if (cause instanceof StorageUnavailableException) {
-            LOG.log(Level.SEVERE, "Import failed: file storage unavailable", error);
+            LOG.error("Import failed: file storage unavailable", error);
             message = cause.getMessage();
         } else {
-            LOG.log(Level.SEVERE, "Import failed", error);
+            LOG.error("Import failed", error);
             message = INTERNAL;
         }
         String saved = message.length() > MAX_MESSAGE ? message.substring(0, MAX_MESSAGE) : message;
         try {
             separate.executeWithoutResult(status -> history.save(ImportRecord.failed(username, fileName, saved)));
         } catch (RuntimeException historyError) {
-            LOG.log(Level.SEVERE, "Import history was not saved", historyError);
+            LOG.error("Import history was not saved", historyError);
         }
     }
 

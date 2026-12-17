@@ -1,14 +1,14 @@
 services:
   minio:
-    image: minio/minio:RELEASE.2025-02-28T09-55-16Z
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
     container_name: route-lab-minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-routelab}
-      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-routelab123}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?Задайте MINIO_SECRET_KEY (не менее 8 символов)}
     ports:
-      - "${MINIO_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
       - minio-data:/data
     healthcheck:

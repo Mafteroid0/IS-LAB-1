@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class MinioProperties {
     private String endpoint = "http://localhost:9000";
     private String accessKey = "routelab";
-    private String secretKey = "routelab123";
+    private String secretKey = "";
     private String bucket = "route-imports";
     private long connectTimeoutMs = 2000;
     private long writeTimeoutMs = 5000;

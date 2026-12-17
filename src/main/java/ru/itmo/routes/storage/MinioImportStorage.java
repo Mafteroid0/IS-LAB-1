@@ -11,6 +11,8 @@ import ru.itmo.routes.error.ResourceNotFoundException;
 import ru.itmo.routes.error.StorageUnavailableException;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -21,6 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 @Component
 public class MinioImportStorage implements ImportStorage {
+    static final Duration STAGING_TTL = Duration.ofMinutes(10);
     private static final Logger LOG = LoggerFactory.getLogger(MinioImportStorage.class);
 
     private final MinioClient client;
@@ -106,6 +109,7 @@ public class MinioImportStorage implements ImportStorage {
             if (!client.bucketExists(BucketExistsArgs.builder().bucket(bucket).build())) {
                 return 0;
             }
+            Instant cutoff = Instant.now().minus(STAGING_TTL);
             Iterable<Result<Item>> results = client.listObjects(ListObjectsArgs.builder()
                     .bucket(bucket)
                     .prefix("staging/")
@@ -113,6 +117,9 @@ public class MinioImportStorage implements ImportStorage {
                     .build());
             for (Result<Item> result : results) {
                 Item item = result.get();
+                if (item.lastModified() != null && !item.lastModified().toInstant().isBefore(cutoff)) {
+                    continue;
+                }
                 client.removeObject(RemoveObjectArgs.builder()
                         .bucket(bucket)
                         .object(item.objectName())

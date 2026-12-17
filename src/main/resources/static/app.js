@@ -263,6 +263,8 @@ function renderCacheStatus(status) {
   const toggle = $('#cache-log-toggle');
   toggle.textContent = `Лог L2-кэша: ${state.cacheLogging ? 'вкл' : 'выкл'} (hits: ${status.hits}, misses: ${status.misses})`;
   toggle.classList.toggle('active-toggle', state.cacheLogging);
+  toggle.disabled = !state.admin;
+  toggle.title = state.admin ? 'Переключить логирование статистики L2 JPA Cache' : 'Изменение доступно администратору (APP_ADMINS)';
 }
 
 async function toggleCacheLogging() {

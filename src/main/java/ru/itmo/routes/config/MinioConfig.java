@@ -18,10 +18,13 @@ public class MinioConfig {
                 .readTimeout(properties.getReadTimeoutMs(), TimeUnit.MILLISECONDS)
                 .retryOnConnectionFailure(false)
                 .build();
-        return MinioClient.builder()
+        MinioClient.Builder builder = MinioClient.builder()
                 .endpoint(properties.getEndpoint())
-                .credentials(properties.getAccessKey(), properties.getSecretKey())
-                .httpClient(httpClient)
-                .build();
+                .httpClient(httpClient);
+        if (properties.getAccessKey() != null && !properties.getAccessKey().isBlank()
+                && properties.getSecretKey() != null && !properties.getSecretKey().isBlank()) {
+            builder.credentials(properties.getAccessKey(), properties.getSecretKey());
+        }
+        return builder.build();
     }
 }

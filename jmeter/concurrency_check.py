@@ -206,14 +206,16 @@ check('other regular user cannot download foreign import file (404)', foreign_dl
 failed_dl_status, _, _ = a.call_raw('GET', f"/imports/{fail_row['id']}/file")
 check('failed import has no downloadable file (404)', failed_dl_status == 404, failed_dl_status)
 
-c_on_status, c_on = a.call('PUT', '/cache/logging', {'enabled': True})
+user_toggle_status, _ = a.call('PUT', '/cache/logging', {'enabled': True})
+check('regular user cannot toggle server-wide L2 cache logging (403)', user_toggle_status == 403, user_toggle_status)
+c_on_status, c_on = boss.call('PUT', '/cache/logging', {'enabled': True})
 probe = a.call('POST', '/routes', {'name': f'cache-probe-{RUN}', 'coordinatesId': cid, 'toId': lid, 'distance': 7, 'rating': 3})[1]
 a.call('GET', f"/routes/{probe['id']}")
 before_hits = a.call('GET', '/cache/logging')[1]['hits']
 a.call('GET', f"/routes/{probe['id']}")
 after_hits = a.call('GET', '/cache/logging')[1]['hits']
-c_off_status, c_off = a.call('PUT', '/cache/logging', {'enabled': False})
-check('L2 cache AOP logging toggles and records cache hits',
+c_off_status, c_off = boss.call('PUT', '/cache/logging', {'enabled': False})
+check('L2 cache AOP logging toggles by admin and records cache hits',
       c_on_status == 200 and c_on['enabled'] and after_hits > before_hits and c_off_status == 200 and not c_off['enabled'],
       (before_hits, after_hits))
 

@@ -80,9 +80,15 @@ class L2CacheIntegrationTest {
             // При выключенном флаге AOP-аспект не пишет сообщений
             assertTrue(appender.list.isEmpty());
 
-            // Очистим L2-кэш и статистику, чтобы точно измерить сначала промахи, затем попадания
+            // Очистим L2-кэш и статистику, чтобы точно измерить сначала промахи, затем попадания.
+            // Ждём смену миллисекунды системных часов, так как PutFromLoadValidator в Infinispan требует
+            // строго txTimestamp > regionInvalidationTimestamp после evictAll().
             Cache jpaCache = entityManagerFactory.getCache();
             jpaCache.evictAll();
+            long evictedAt = System.currentTimeMillis();
+            while (System.currentTimeMillis() <= evictedAt) {
+                Thread.onSpinWait();
+            }
             sessionFactory.getStatistics().clear();
 
             cacheStats.setLoggingEnabled(true);

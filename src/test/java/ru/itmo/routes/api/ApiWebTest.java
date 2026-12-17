@@ -307,7 +307,7 @@ class ApiWebTest {
 
     @Test
     @WithMockUser
-    void togglesL2CacheStatisticsLoggingAndValidatesInput() throws Exception {
+    void regularUserCanReadCacheStatisticsButCannotToggleServerWideLogging() throws Exception {
         when(cacheStats.status()).thenReturn(new CacheStatsView(false, 5, 2, 2));
         mvc.perform(get("/api/cache/logging"))
                 .andExpect(status().isOk())
@@ -315,6 +315,14 @@ class ApiWebTest {
                 .andExpect(jsonPath("$.hits").value(5))
                 .andExpect(jsonPath("$.misses").value(2));
 
+        mvc.perform(json(put("/api/cache/logging"), "{\"enabled\":true}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.message").value("Доступ запрещён"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void administratorTogglesL2CacheStatisticsLoggingAndValidatesInput() throws Exception {
         when(cacheStats.setLoggingEnabled(true)).thenReturn(new CacheStatsView(true, 5, 2, 2));
         mvc.perform(json(put("/api/cache/logging"), "{\"enabled\":true}"))
                 .andExpect(status().isOk())

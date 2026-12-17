@@ -53,5 +53,8 @@ CREATE TABLE IF NOT EXISTS rl_import (
     file_name varchar(255),
     file_key varchar(255),
     message clob,
-    created_at timestamp NOT NULL
+    created_at timestamp NOT NULL,
+    CONSTRAINT rl_import_file_chk CHECK (
+        file_key IS NULL OR (status = 'SUCCESS' AND TRIM(file_key) <> '' AND file_name IS NOT NULL AND TRIM(file_name) <> '')
+    )
 );
