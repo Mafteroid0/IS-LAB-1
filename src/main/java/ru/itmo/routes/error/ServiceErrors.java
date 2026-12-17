@@ -1,5 +1,8 @@
 package ru.itmo.routes.error;
 
+import com.alibaba.druid.pool.DataSourceClosedException;
+import com.alibaba.druid.pool.DataSourceDisableException;
+import com.alibaba.druid.pool.GetConnectionTimeoutException;
 import jakarta.persistence.LockTimeoutException;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PersistenceException;
@@ -60,7 +63,10 @@ public final class ServiceErrors {
         }
         if (causes.stream().anyMatch(c -> c instanceof DataAccessResourceFailureException
                 || c instanceof CannotGetJdbcConnectionException
-                || c instanceof CannotCreateTransactionException)) {
+                || c instanceof CannotCreateTransactionException
+                || c instanceof GetConnectionTimeoutException
+                || c instanceof DataSourceClosedException
+                || c instanceof DataSourceDisableException)) {
             return new DatabaseUnavailableException(error);
         }
         if (causes.stream().anyMatch(c -> c instanceof DataIntegrityViolationException)) {

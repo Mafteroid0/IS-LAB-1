@@ -1,5 +1,7 @@
 package ru.itmo.routes.error;
 
+import com.alibaba.druid.pool.DataSourceClosedException;
+import com.alibaba.druid.pool.GetConnectionTimeoutException;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PersistenceException;
 import jakarta.validation.ConstraintViolationException;
@@ -77,6 +79,10 @@ class ServiceErrorsTest {
                 ServiceErrors.translate(new CannotCreateTransactionException("no connection")));
         assertInstanceOf(DatabaseUnavailableException.class,
                 ServiceErrors.translate(new DataAccessResourceFailureException("closed")));
+        assertInstanceOf(DatabaseUnavailableException.class,
+                ServiceErrors.translate(new PersistenceException(new GetConnectionTimeoutException("pool timeout"))));
+        assertInstanceOf(DatabaseUnavailableException.class,
+                ServiceErrors.translate(new PersistenceException(new DataSourceClosedException("pool closed"))));
     }
 
     @Test
