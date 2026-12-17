@@ -2,9 +2,8 @@ package ru.itmo.routes.security;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -15,10 +14,10 @@ import java.util.List;
 
 /**
  * При наличии APP_ADMIN_PASSWORD создаёт отсутствующие в БД учётные записи администраторов из APP_ADMINS
- * (удобно для одношагового запуска стенда в Docker Compose без ручного предварительного создания аккаунтов).
+ * до открытия HTTP-порта встроенного сервера, чтобы они были доступны с первого запроса после старта.
  */
 @Component
-public class AdminBootstrapInitializer {
+public class AdminBootstrapInitializer implements SmartInitializingSingleton {
     private static final Logger LOG = LoggerFactory.getLogger(AdminBootstrapInitializer.class);
 
     private final List<String> admins;
@@ -42,7 +41,11 @@ public class AdminBootstrapInitializer {
         this.transaction = transaction;
     }
 
-    @EventListener(ApplicationReadyEvent.class)
+    @Override
+    public void afterSingletonsInstantiated() {
+        ensureAdminAccounts();
+    }
+
     public void ensureAdminAccounts() {
         if (admins.isEmpty() || adminPassword.length() < 8) {
             return;

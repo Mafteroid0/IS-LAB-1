@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Некорректный JSON — дробный Z и лишнее поле",
+    "coordinates": { "x": 901.0, "y": 951.0 },
+    "to": { "name": "Пункт Строгого JSON", "x": 1.0, "y": 2.0, "z": 3.75 },
+    "distance": 12.0,
+    "rating": 4,
+    "unexpectedField": true
+  }
+]

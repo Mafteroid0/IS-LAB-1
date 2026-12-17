@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import ru.itmo.routes.dto.Views.ImportView;
 import ru.itmo.routes.error.ConflictException;
+import ru.itmo.routes.error.ImportRejectedException;
+import ru.itmo.routes.error.InvalidInputException;
 import ru.itmo.routes.error.ResourceNotFoundException;
 import ru.itmo.routes.error.StorageUnavailableException;
 import ru.itmo.routes.model.ImportRecord;
@@ -18,7 +20,10 @@ import ru.itmo.routes.repository.LocationRepository;
 import ru.itmo.routes.repository.RouteRepository;
 import ru.itmo.routes.storage.ImportStorage;
 import ru.itmo.routes.storage.ImportStorage.StoredFile;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -219,5 +224,69 @@ class ImportTwoPhaseIntegrationTest {
         var history = importService.history("alice", false, Long.MAX_VALUE);
         assertEquals(3, history.size());
         assertTrue(history.stream().allMatch(r -> ImportRecord.FAILED.equals(r.status()) && !r.fileAvailable()));
+    }
+
+    @Test
+    void allRepositorySampleJsonFilesBehaveAsDocumented() throws IOException {
+        Path dir = Path.of("samples", "imports");
+        Map<String, Integer> validFiles = Map.of(
+                "01-valid-basic.json", 3,
+                "02-valid-bulk-25.json", 25,
+                "03-fault-minio-down.json", 2,
+                "04-fault-postgres-down.json", 2,
+                "05-fault-runtime-exception.json", 2
+        );
+
+        int expectedRoutes = 0;
+        int expectedCommittedFiles = 0;
+        for (String name : validFiles.keySet().stream().sorted().toList()) {
+            byte[] bytes = Files.readAllBytes(dir.resolve(name));
+            ImportView view = importService.run("alice", name, bytes);
+            int count = validFiles.get(name);
+            expectedRoutes += count;
+            expectedCommittedFiles++;
+
+            assertEquals(ImportRecord.SUCCESS, view.status(), name);
+            assertEquals(count, view.added(), name);
+            assertTrue(view.fileAvailable(), name);
+            StoredFile saved = importService.download(Long.parseLong(view.id()), "alice", false);
+            assertArrayEquals(bytes, saved.content(), name);
+        }
+
+        assertEquals(expectedRoutes, routeRepository.count());
+        assertEquals(expectedCommittedFiles, storage.committedCount());
+        assertEquals(0, storage.stagingCount());
+
+        long locationsBeforeFailures = locationRepository.count();
+        long coordinatesBeforeFailures = coordinatesRepository.count();
+
+        for (String conflictFile : new String[]{
+                "06-rollback-duplicate-route-409.json",
+                "07-rollback-location-conflict-409.json"}) {
+            byte[] bytes = Files.readAllBytes(dir.resolve(conflictFile));
+            ConflictException ex = assertThrows(ConflictException.class,
+                    () -> importService.run("alice", conflictFile, bytes), conflictFile);
+            assertTrue(ex.getMessage().startsWith("Запись 2:"), ex.getMessage());
+        }
+
+        byte[] domainInvalid = Files.readAllBytes(dir.resolve("08-invalid-domain-constraints-400.json"));
+        ImportRejectedException rejected = assertThrows(ImportRejectedException.class,
+                () -> importService.run("alice", "08-invalid-domain-constraints-400.json", domainInvalid));
+        assertFalse(rejected.fields().isEmpty());
+
+        byte[] strictJsonInvalid = Files.readAllBytes(dir.resolve("09-invalid-strict-json-400.json"));
+        assertThrows(InvalidInputException.class,
+                () -> importService.run("alice", "09-invalid-strict-json-400.json", strictJsonInvalid));
+
+        assertEquals(expectedRoutes, routeRepository.count());
+        assertEquals(locationsBeforeFailures, locationRepository.count());
+        assertEquals(coordinatesBeforeFailures, coordinatesRepository.count());
+        assertEquals(expectedCommittedFiles, storage.committedCount());
+        assertEquals(0, storage.stagingCount());
+
+        var history = importService.history("alice", false, Long.MAX_VALUE);
+        assertEquals(9, history.size());
+        assertEquals(5, history.stream().filter(ImportView::fileAvailable).count());
+        assertEquals(4, history.stream().filter(h -> ImportRecord.FAILED.equals(h.status()) && !h.fileAvailable()).count());
     }
 }
