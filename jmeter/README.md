@@ -21,7 +21,7 @@ python jmeter/check_results.py target/lab2.jtl
 
 Ожидаемые отказы проходят assertions. Команда `check_results.py` проверяет столбец `success` и наличие последней проверки. Она возвращает ненулевой код при сбое, даже если процесс JMeter завершился с кодом 0.
 
-Сохранённые результаты прогонов на [10 пользователей](results/lab2-10.jtl) и [20 пользователей](results/lab2-20.jtl) можно проверить той же командой. Для построения HTML-отчёта из сохранённого JTL используйте `jmeter -g jmeter/results/lab2-10.jtl -o target/jmeter-report` и укажите новый или пустой каталог вывода.
+Сохранённые результаты прогонов ЛР2 на [10 пользователей](results/lab2-10.jtl) и [20 пользователей](results/lab2-20.jtl), а также прогонов ЛР3 (с пулом Druid, L2-кэшем Infinispan и двухфазным коммитом в MinIO) на [10 пользователей](results/lab3-10.jtl) и [20 пользователей](results/lab3-20.jtl) можно проверить той же командой. Для построения HTML-отчёта из сохранённого JTL используйте `jmeter -g jmeter/results/lab3-10.jtl -o target/jmeter-report` и укажите новый или пустой каталог вывода.
 
 ## Дополнительная проверка API
 
@@ -32,4 +32,4 @@ $env:BASE_URL = 'http://localhost:8080/routes/api'
 python jmeter/concurrency_check.py
 ```
 
-Результаты и обоснование транзакций приведены в [отчёте ЛР2](../docs/REPORT.md).
+Результаты и обоснование транзакций приведены в [отчёте ЛР2](../docs/REPORT.md) и [отчёте ЛР3](../docs/REPORT-LAB3.md).
