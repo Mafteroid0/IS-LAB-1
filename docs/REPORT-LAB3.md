@@ -37,7 +37,7 @@
 | Переключение логирования L2 через Spring AOP | Аспект `L2CacheLoggingAspect` (`@Order(HIGHEST_PRECEDENCE)`) оборачивает сервисный слой и транзакции, логируя `cache hits`, `cache misses` и `puts` только при активном флаге в `L2CacheStatsService`. Переключается администратором через `PUT /api/cache/logging` и кнопку в веб-интерфейсе. |
 | Хранение и скачивание файлов в MinIO | Сервер MinIO (`RELEASE.2025-09-07T16-13-09Z`), бакет `route-imports`, колонки `file_name` и `file_key` в миграции `V4__add_import_file_columns.sql` с `CHECK`-ограничением. Скачивание доступно в колонке «Файл» таблицы истории (`GET /api/imports/{id}/file`) с проверкой владельца и роли `ADMIN`. |
 | Двухфазный коммит (2PC) и отказы | Координатор `TwoPhaseCommitCoordinator` управляет участниками `MinIO` (`staging/` -> `imports/`) и `PostgreSQL` (`flush()` -> `COMMIT`). Проверены отказ MinIO (`503`), отказ PostgreSQL (`503`) и `RuntimeException` между запросами (`500`): утечек маршрутов и файлов нет. |
-| Параллельная нагрузка JMeter | План `jmeter/routes-concurrency.jmx` прошёл без ошибок на 10 пользователях (206 сэмплов, 0 ошибок) и 20 пользователях (336 сэмплов, 0 ошибок). Количество файлов в MinIO `imports/` строго совпало с числом успешных импортов в БД (`35 == 35`), в `staging/` — `0` объектов. |
+| Параллельная нагрузка JMeter | План `jmeter/routes-concurrency.jmx` (расширенный параллельным скачиванием файлов из MinIO и проверкой отсутствия файлов у откатившихся операций) прошёл без ошибок на 10 пользователях (226 сэмплов, 0 ошибок) и 20 пользователях (376 сэмплов, 0 ошибок). Количество файлов в MinIO `imports/` строго совпало с числом успешных импортов в БД (`50 == 50`), в `staging/` — `0` объектов. |
 | Остановка окружения | По завершении проверки остановлены Spring Boot, сервер MinIO и тестовый кластер PostgreSQL; освобождение портов проверено автоматически. |
 
 ## 2. Настройка пула соединений Alibaba Druid
@@ -136,12 +136,12 @@ _Рисунок 3 — История импорта администратора
 
 | Проверка | Результат |
 |---|---|
-| Сборка и тесты `mvn clean verify` | 67 тестов, 0 ошибок (конфигурация Druid, SQLState, L2 Infinispan + AOP, S3-клиент MinIO, все стадии 2PC и веб-слой). |
-| `python jmeter/concurrency_check.py` | 26/26 проверок `ALL OK`: гонки уникальности, гонки двух администраторов, скачивание файлов из MinIO, запрет чужих файлов (`404`), защита `PUT /cache/logging` ролью `ADMIN` (`403`), рост `cache hits` L2-кэша. |
-| Apache JMeter (`routes-concurrency.jmx`), 10 пользователей | 206 сэмплов, 0 ошибок (`74.1 req/s`, среднее время ответа `56 мс`). Протокол: `jmeter/results/lab3-10.jtl`. |
-| Apache JMeter (`routes-concurrency.jmx`), 20 пользователей | 336 сэмплов, 0 ошибок (`102.7 req/s`, среднее время ответа `84 мс`). Протокол: `jmeter/results/lab3-20.jtl`. |
-| Сверка согласованности PostgreSQL и MinIO после нагрузки | В `rl_import` со статусом `SUCCESS` — `35` записей, со статусом `FAILED` и непустым `file_key` — `0`; в бакете MinIO `imports/` — ровно `35` объектов, в `staging/` — `0` объектов. |
-| Проверка веб-интерфейса в Chromium | Проверены загрузка, отображение откатов, скачивание JSON-файла из таблицы истории пользователем и администратором, переключение AOP-логирования L2-кэша (`hits: 605, misses: 17`). |
+| Сборка и тесты `mvn clean verify` | 69 тестов, 0 ошибок (конфигурация Druid, SQLState, L2 Infinispan + AOP, S3-клиент MinIO, все стадии 2PC, стартовые администраторы, все 9 JSON-наборов `samples/imports/` и веб-слой). |
+| `python jmeter/concurrency_check.py` | 27/27 проверок `ALL OK`: гонки уникальности и идентичных импортов с проверкой файла победителя в MinIO, гонки двух администраторов, скачивание файлов, запрет чужих файлов (`404`), защита `PUT /cache/logging` ролью `ADMIN` (`403`), рост `cache hits` L2-кэша. |
+| Apache JMeter (`routes-concurrency.jmx`), 10 пользователей | 226 сэмплов, 0 ошибок (`67.1 req/s`, среднее время ответа `74 мс`, включая параллельное скачивание файлов из MinIO и проверку `404` для откатившихся импортов). Протокол: `jmeter/results/lab3-10.jtl`. |
+| Apache JMeter (`routes-concurrency.jmx`), 20 пользователей | 376 сэмплов, 0 ошибок (`107.5 req/s`, среднее время ответа `84 мс`). Протокол: `jmeter/results/lab3-20.jtl`. |
+| Сверка согласованности PostgreSQL и MinIO после нагрузки | В `rl_import` со статусом `SUCCESS` — `50` записей, со статусом `FAILED` и непустым `file_key` — `0`; в бакете MinIO `imports/` — ровно `50` объектов, в `staging/` — `0` объектов. |
+| Проверка готовых JSON-наборов (`samples/imports/01..09`) и UI в Chromium | Все 5 валидных JSON-файлов (`34` маршрута суммарно) загружаются и побайтово скачиваются из MinIO; 2 файла конфликтов уникальности дают атомарный откат `409`; 2 файла ошибок валидации/синтаксиса отклоняются с `400`; проверено переключение AOP-логирования L2-кэша в браузере. |
 
 ## 6. UML-диаграммы пакетов и классов
 
@@ -258,7 +258,8 @@ classDiagram
 - `src/main/java/ru/itmo/routes/storage/ImportStorage.java`, `MinioImportStorage.java`, `StagingCleanupInitializer.java` и `src/main/java/ru/itmo/routes/config/MinioConfig.java` — двухфазная работа с объектами в MinIO и очистка незавершённых `staging/` объектов;
 - `src/main/resources/db/migration/V4__add_import_file_columns.sql` — расширение таблицы `rl_import` метаданными файла и ограничением целостности `rl_import_file_chk`;
 - `src/main/resources/static/index.html`, `app.js`, `api.js`, `styles.css` — скачивание файлов из истории импорта и переключатель логирования статистики L2-кэша;
-- `docker-compose.yml` — конфигурация развёртывания MinIO.
+- `Dockerfile`, `docker-compose.yml` и `AdminBootstrapInitializer.java` — полный контейнеризованный стенд (`postgres`, `minio`, `app`) с преднастроенным окружением и профилем `test` (`jmeter`);
+- `samples/imports/` и `jmeter/run-load-test.ps1` — готовый набор из 9 демонстрационных JSON-файлов для всех штатных и аварийных сценариев защиты и скрипт автоматического прогона нагрузочных тестов.
 
 Фрагмент координатора двухфазного коммита (`TwoPhaseCommitCoordinator.java`):
 
@@ -315,18 +316,19 @@ public Object logCacheStatistics(ProceedingJoinPoint joinPoint) throws Throwable
 }
 ```
 
-Запуск стенда, прогон нагрузочного сценария JMeter и полная остановка всех компонентов окружения после демонстрации:
+Запуск полного стенда, прогон нагрузочного сценария JMeter и полная остановка всех компонентов окружения после демонстрации:
 
 ```powershell
-docker compose up -d minio
-mvn clean verify
-java -jar target/routes.jar
+# Подъём PostgreSQL 17, MinIO и приложения со всеми переменными окружения:
+docker compose up -d --build
 
-# В отдельном терминале — проверка конкурентных сценариев JMeter:
-jmeter -n -t jmeter/routes-concurrency.jmx -l target/lab3.jtl -j target/lab3-jmeter.log -Jusers=20
-python jmeter/check_results.py target/lab3.jtl
+# Запуск сценария Apache JMeter (20 пользователей) и API-проверок внутри сети стенда:
+$env:JMETER_USERS = '20'; docker compose --profile test run --rm jmeter; Remove-Item Env:JMETER_USERS
 
-# Остановка приложения (Ctrl+C) и всех элементов окружения после демонстрации:
+# Либо локальный прогон с хоста Windows (автоматически скачивает JMeter 5.6.3 при отсутствии в PATH):
+.\jmeter\run-load-test.ps1 -Users 20
+
+# Полная остановка приложения и всех элементов окружения после демонстрации:
 docker compose down
 ```
 

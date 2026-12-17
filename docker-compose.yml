@@ -30,7 +30,9 @@ services:
       - minio-data:/data
 
   app:
-    build: .
+    build:
+      context: .
+      target: app
     container_name: route-lab-app
     depends_on:
       postgres:
@@ -55,6 +57,24 @@ services:
       APP_IMPORT_FAIL_STAGE: ${APP_IMPORT_FAIL_STAGE:-NONE}
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
+
+  jmeter:
+    build:
+      context: .
+      target: jmeter
+    container_name: route-lab-jmeter
+    profiles: ["test"]
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      JMETER_HOST: app
+      JMETER_PORT: "8080"
+      JMETER_USERS: ${JMETER_USERS:-10}
+      RUN_API_CHECK: ${RUN_API_CHECK:-true}
+    volumes:
+      - ./jmeter:/workspace/jmeter:ro
+      - ./target/jmeter-docker:/workspace/out
 
 volumes:
   postgres-data:

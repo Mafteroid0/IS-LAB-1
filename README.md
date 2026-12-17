@@ -31,33 +31,50 @@ docker compose up -d --build
 
 ### Команды для демонстрации сценариев на защите
 
-1. **Логирование статистики L2 JPA Cache (Infinispan + Spring AOP)**:
+Для всех сценариев импорта в репозитории подготовлен набор готовых непересекающихся JSON-файлов в каталоге
+[samples/imports/](samples/imports/README.md) (`01-valid-basic.json` … `09-invalid-strict-json-400.json`).
+
+1. **Штатный импорт, скачивание из MinIO и откаты валидации/уникальности**:
+   - загрузите `samples/imports/01-valid-basic.json` (3 маршрута, HTTP `201`) и `samples/imports/02-valid-bulk-25.json` (25 маршрутов, HTTP `201`), скачайте исходные файлы кнопкой **«Скачать»** в таблице истории;
+   - загрузите `samples/imports/06-rollback-duplicate-route-409.json` (`409`, откат дубликата маршрута), `samples/imports/07-rollback-location-conflict-409.json` (`409`, конфликт параметров локации) и `samples/imports/08-invalid-domain-constraints-400.json` (`400`, ошибки Bean Validation) — ни в БД, ни в MinIO объекты не создаются.
+2. **Логирование статистики L2 JPA Cache (Infinispan + Spring AOP)**:
    - войдите под администратором (`boss` / `password123`), нажмите кнопку `Лог L2-кэша: выкл` в верхней панели и откройте любой маршрут дважды;
    - посмотрите логи контейнера приложения:
      ```powershell
      docker compose logs -f app
      ```
-2. **Отказ файлового хранилища (БД продолжает работать)**:
+3. **Отказ файлового хранилища (БД продолжает работать)**:
    ```powershell
    docker compose stop minio
-   # Попробуйте загрузить JSON-файл во вкладке «Импорт» -> HTTP 503, 0 маршрутов в БД, строка FAILED в истории
+   # Загрузите samples/imports/03-fault-minio-down.json -> HTTP 503, 0 маршрутов в БД, строка FAILED в истории
    docker compose start minio
+   # Повторно загрузите samples/imports/03-fault-minio-down.json -> HTTP 201 (added = 2)
    ```
-3. **Отказ БД (файловое хранилище продолжает работать)**:
+4. **Отказ БД (файловое хранилище продолжает работать)**:
    ```powershell
    docker compose stop postgres
-   # Попробуйте загрузить JSON-файл -> HTTP 503, staging-файл в MinIO автоматически удаляется (0 мусора в бакете)
+   # Загрузите samples/imports/04-fault-postgres-down.json -> HTTP 503, staging-файл в MinIO удаляется автоматически
    docker compose start postgres
+   # Повторно загрузите samples/imports/04-fault-postgres-down.json -> HTTP 201 (added = 2)
    ```
-4. **Ошибка в бизнес-логике сервера (`RuntimeException` между запросами в разные источники данных)**:
+5. **Ошибка в бизнес-логике сервера (`RuntimeException` между запросами в разные источники данных)**:
    ```powershell
    $env:APP_IMPORT_FAIL_STAGE = 'AFTER_DB_PREPARE'
    docker compose up -d app
-   # Попробуйте загрузить JSON-файл -> HTTP 500, полный откат и в PostgreSQL, и в MinIO
+   # Загрузите samples/imports/05-fault-runtime-exception.json -> HTTP 500, полный откат и в PostgreSQL, и в MinIO
    Remove-Item Env:APP_IMPORT_FAIL_STAGE
    docker compose up -d app
+   # Повторно загрузите samples/imports/05-fault-runtime-exception.json -> HTTP 201 (added = 2)
    ```
-5. **Полная остановка приложения и всех элементов окружения после демонстрации**:
+6. **Нагрузочное тестирование Apache JMeter (параллельные пользователи + 2PC + скачивание из MinIO)**:
+   ```powershell
+   # Запуск прямо в Docker-сети стенда (без установки JMeter на хост):
+   docker compose --profile test run --rm jmeter
+   # Или на 20 параллельных пользователей:
+   $env:JMETER_USERS = '20'; docker compose --profile test run --rm jmeter; Remove-Item Env:JMETER_USERS
+   ```
+   При локальном запуске на Windows также доступен скрипт `.\jmeter\run-load-test.ps1 -Users 10` (автоматически скачивает Apache JMeter 5.6.3 в `.tools/`, если он не установлен в `PATH`, и формирует HTML-отчёт).
+7. **Полная остановка приложения и всех элементов окружения после демонстрации**:
    ```powershell
    docker compose down
    ```
@@ -148,6 +165,7 @@ cookie и пересоздаётся при входе. Запросы API, из
 
 ## Нагрузочное тестирование и отчёты
 
+- Готовые JSON-файлы для ручного импорта и демонстрации аварийных сценариев: [samples/imports/README.md](samples/imports/README.md).
 - Инструкция по запуску Apache JMeter и проверочного скрипта: [jmeter/README.md](jmeter/README.md).
 - Отчёт по ЛР2: [docs/REPORT.md](docs/REPORT.md), [Word](<docs/Лабораторная работа № 2 — ИС «Маршруты».docx>), [PDF](<docs/Лабораторная работа № 2 — ИС «Маршруты».pdf>).
 - Отчёт по ЛР3: [docs/REPORT-LAB3.md](docs/REPORT-LAB3.md), [Word](<docs/Лабораторная работа № 3 — ИС «Маршруты».docx>), [PDF](<docs/Лабораторная работа № 3 — ИС «Маршруты».pdf>).
@@ -159,6 +177,6 @@ mvn test
 mvn clean verify
 ```
 
-67 автоматических тестов проверяют веб-слой, валидацию, безопасность, обработку SQLState и исключений
-пула Druid, работу L2 JPA Cache Infinispan с переключением AOP-логирования, S3-клиент MinIO и откат
-двухфазного коммита при сбоях хранилища, БД и бизнес-логики.
+69 автоматических тестов проверяют веб-слой, валидацию, безопасность, автосоздание стартовых администраторов,
+обработку SQLState и исключений пула Druid, работу L2 JPA Cache Infinispan с переключением AOP-логирования,
+S3-клиент MinIO, все готовые JSON-примеры `samples/imports/` и откат двухфазного коммита при сбоях хранилища, БД и бизнес-логики.

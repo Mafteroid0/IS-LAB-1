@@ -2,7 +2,9 @@ target/
 .git/
 .idea/
 .minio-data/
+.tools/
 docs/
+samples/
 jmeter/results/
 *.log
 *.iml

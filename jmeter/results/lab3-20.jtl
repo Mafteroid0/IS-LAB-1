@@ -1,337 +1,377 @@
 timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
-1797524401031,549,Initialize unique run data,200,OK,0. Initialize run 1-1,text,true,,4,0,1,1,null,0,0,0
-1797524401669,116,Register crud,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,114,0,28
-1797524401669,153,Register crud,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,153,0,28
-1797524401669,188,Register crud,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,188,0,28
-1797524401669,158,Register crud,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,158,0,28
-1797524401669,118,Register crud,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,117,0,28
-1797524401669,124,Register crud,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,124,0,28
-1797524401669,129,Register crud,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,129,0,28
-1797524401669,116,Register crud,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,112,0,28
-1797524401669,116,Register crud,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,112,0,28
-1797524401669,116,Register crud,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,112,0,28
-1797524401669,155,Register crud,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,154,0,28
-1797524401669,206,Register crud,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,206,0,28
-1797524401669,233,Register crud,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,233,0,28
-1797524401869,21,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,21,0,0
-1797524401669,236,Register crud,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,236,0,28
-1797524401868,21,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,20,0,0
-1797524401870,22,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,22,0,0
-1797524401863,18,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,18,0,0
-1797524401865,13,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,13,0,0
-1797524401868,18,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,18,0,0
-1797524401859,11,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,11,0,0
-1797524401871,22,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,22,0,0
-1797524401859,7,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
-1797524401879,15,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,15,0,0
-1797524401868,12,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,12,0,0
-1797524401669,239,Register crud,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,239,0,28
-1797524401669,243,Register crud,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,243,0,28
-1797524401861,11,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,11,0,0
-1797524401906,12,Create location,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,480,323,20,20,http://127.0.0.1:18083/routes/api/locations,12,0,0
-1797524401904,16,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,16,0,0
-1797524401669,254,Register crud,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,254,0,28
-1797524401907,20,Create location,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,481,324,20,20,http://127.0.0.1:18083/routes/api/locations,20,0,0
-1797524401906,23,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,23,0,0
-1797524401907,27,Create location,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,480,323,20,20,http://127.0.0.1:18083/routes/api/locations,27,0,0
-1797524401907,31,Create location,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,481,324,20,20,http://127.0.0.1:18083/routes/api/locations,31,0,0
-1797524401909,33,Create location,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,481,324,20,20,http://127.0.0.1:18083/routes/api/locations,33,0,0
-1797524401908,39,Create location,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,481,324,20,20,http://127.0.0.1:18083/routes/api/locations,39,0,0
-1797524401910,53,Create location,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,480,323,20,20,http://127.0.0.1:18083/routes/api/locations,53,0,0
-1797524401669,297,Register crud,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,297,0,28
-1797524401910,61,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,58,0,0
-1797524401913,64,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,64,0,0
-1797524401669,312,Register crud,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,312,0,28
-1797524401909,76,Create location,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,481,324,20,20,http://127.0.0.1:18083/routes/api/locations,76,0,0
-1797524401918,72,Create location,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,480,323,20,20,http://127.0.0.1:18083/routes/api/locations,72,0,0
-1797524401669,328,Register crud,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,328,0,28
-1797524401908,101,Create location,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,480,323,20,20,http://127.0.0.1:18083/routes/api/locations,101,0,0
-1797524401919,94,Create route,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,690,360,20,20,http://127.0.0.1:18083/routes/api/routes,94,0,0
-1797524401908,112,Create location,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,112,0,0
-1797524401907,116,Create location,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,116,0,0
-1797524401921,107,Create location,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,107,0,0
-1797524401924,106,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,106,0,0
-1797524401930,104,Create location,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,104,0,0
-1797524401928,116,Create route,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,116,0,0
-1797524401935,112,Create route,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,690,360,20,20,http://127.0.0.1:18083/routes/api/routes,112,0,0
-1797524401939,110,Create route,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,110,0,0
-1797524401943,109,Create route,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,109,0,0
-1797524401948,107,Create route,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,107,0,0
-1797524401964,101,Create route,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,690,360,20,20,http://127.0.0.1:18083/routes/api/routes,101,0,0
-1797524401968,98,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,98,0,0
-1797524401972,100,Create location,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,100,0,0
-1797524401978,97,Create location,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,97,0,0
-1797524402050,34,Update route,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,641,377,20,20,http://127.0.0.1:18083/routes/api/routes/87,33,0,0
-1797524401983,104,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,104,0,0
-1797524401986,104,Create route,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,104,0,0
-1797524401990,102,Create route,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,690,360,20,20,http://127.0.0.1:18083/routes/api/routes,102,0,0
-1797524401999,95,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,95,0,0
-1797524402010,86,Create route,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,690,360,20,20,http://127.0.0.1:18083/routes/api/routes,86,0,0
-1797524402014,92,Update route,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,638,376,20,20,http://127.0.0.1:18083/routes/api/routes/84,92,0,0
-1797524402021,89,Create route,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,89,0,0
-1797524402024,91,Create route,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,91,0,0
-1797524402029,94,Create route,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,94,0,0
-1797524402030,99,Create location,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,99,0,0
-1797524402035,98,Create route,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,97,0,0
-1797524402045,92,Update route,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,641,377,20,20,http://127.0.0.1:18083/routes/api/routes/85,92,0,0
-1797524402055,86,Update route,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,641,377,20,20,http://127.0.0.1:18083/routes/api/routes/89,86,0,0
-1797524402116,29,Update route,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/95,29,0,0
-1797524402134,16,Update route,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/97,16,0,0
-1797524402047,107,Update route,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,638,376,20,20,http://127.0.0.1:18083/routes/api/routes/86,107,0,0
-1797524402066,94,Update route,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,638,376,20,20,http://127.0.0.1:18083/routes/api/routes/90,93,0,0
-1797524402067,98,Create location,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,98,0,0
-1797524402097,71,Update route,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,638,376,20,20,http://127.0.0.1:18083/routes/api/routes/93,71,0,0
-1797524402073,100,Create route,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,691,361,20,20,http://127.0.0.1:18083/routes/api/routes,100,0,0
-1797524402076,100,Create route,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,100,0,0
-1797524402091,89,Update route,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,641,377,20,20,http://127.0.0.1:18083/routes/api/routes/91,89,0,0
-1797524402125,59,Update route,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/96,58,0,0
-1797524402155,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
-1797524402161,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
-1797524402142,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
-1797524402137,11,List routes,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,11,0,0
-1797524402146,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
-1797524402180,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,1766,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
-1797524402107,16,List routes,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,701,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,15,0,0
-1797524402168,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,1496,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
-1797524402150,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,1233,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
-1797524402084,14,List routes,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,2815,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,14,0,0
-1797524402184,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,1766,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
-1797524402093,102,Update route,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,638,376,20,20,http://127.0.0.1:18083/routes/api/routes/92,101,0,0
-1797524402095,109,Create location,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,109,0,0
-1797524402130,76,Create route,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,76,0,0
-1797524402195,14,List routes,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,1766,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,14,0,0
-1797524402053,164,Update route,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,641,377,20,20,http://127.0.0.1:18083/routes/api/routes/88,164,0,0
-1797524402111,109,Update route,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/94,109,0,0
-1797524402088,137,Create location,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,137,0,0
-1797524402218,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,2047,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
-1797524402166,63,Create route,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,63,0,0
-1797524402174,60,Update route,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,639,377,20,20,http://127.0.0.1:18083/routes/api/routes/98,60,0,0
-1797524402220,14,List routes,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,2047,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,14,0,0
-1797524402177,63,Update route,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/99,63,0,0
-1797524402235,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,2431,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
-1797524402204,41,Create route,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,41,0,0
-1797524402241,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,2815,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
-1797524402208,42,Update route,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/100,42,0,0
-1797524402227,28,Create route,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,696,362,20,20,http://127.0.0.1:18083/routes/api/routes,28,0,0
-1797524402231,28,Update route,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/101,27,0,0
-1797524402251,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,3199,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
-1797524402246,17,Update route,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/102,16,0,0
-1797524402256,10,Update route,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/103,9,0,0
-1797524402259,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,3199,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
-1797524402263,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,3199,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
-1797524402267,5,List routes,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,3199,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,5,0,0
-1797524402299,93,Import file,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,550,1275,20,20,http://127.0.0.1:18083/routes/api/imports,92,0,0
-1797524402299,130,Import file,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,550,1284,20,20,http://127.0.0.1:18083/routes/api/imports,129,0,0
-1797524402301,171,Import file,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,550,1272,20,20,http://127.0.0.1:18083/routes/api/imports,170,0,0
-1797524402300,214,Import file,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,550,1286,20,20,http://127.0.0.1:18083/routes/api/imports,213,0,0
-1797524402453,81,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-6,text,true,,481,910,20,20,http://127.0.0.1:18083/routes/api/imports,81,0,0
-1797524402474,80,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-9,text,true,,481,937,20,20,http://127.0.0.1:18083/routes/api/imports,79,0,0
-1797524402299,280,Import file,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,551,1279,20,20,http://127.0.0.1:18083/routes/api/imports,279,0,0
-1797524402555,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,876,217,20,20,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402547,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,876,217,20,20,http://127.0.0.1:18083/routes/api/imports,6,0,0
-1797524402299,312,Import file,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,551,1282,20,20,http://127.0.0.1:18083/routes/api/imports,311,0,0
-1797524402300,336,Import file,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,551,1266,20,20,http://127.0.0.1:18083/routes/api/imports,336,0,0
-1797524402301,368,Import file,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,551,1290,20,20,http://127.0.0.1:18083/routes/api/imports,367,0,0
-1797524402592,83,Delete route,204,,1. CRUD + import (USERS parallel users) 1-9,,true,,272,316,20,20,http://127.0.0.1:18083/routes/api/routes/101?version=1,0,0,0
-1797524402613,68,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-1,text,true,,481,937,20,20,http://127.0.0.1:18083/routes/api/imports,68,0,0
-1797524402683,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,877,217,20,20,http://127.0.0.1:18083/routes/api/imports,5,0,0
-1797524402639,50,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-19,text,true,,482,926,20,20,http://127.0.0.1:18083/routes/api/imports,50,0,0
-1797524402690,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,879,217,20,20,http://127.0.0.1:18083/routes/api/imports,6,0,0
-1797524402685,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,384,257,20,20,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-8&size=10,4,0,0
-1797524402592,127,Delete route,204,,1. CRUD + import (USERS parallel users) 1-6,,true,,272,315,20,20,http://127.0.0.1:18083/routes/api/routes/86?version=1,0,0,0
-1797524402301,418,Import file,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,551,1269,20,20,http://127.0.0.1:18083/routes/api/imports,417,0,0
-1797524402699,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,12730,219,20,20,http://127.0.0.1:18083/routes/api/locations,5,0,0
-1797524402720,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,384,257,20,20,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-5&size=10,6,0,0
-1797524402727,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,13258,219,20,20,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402727,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,5171,221,20,20,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402735,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,5171,221,20,20,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524402300,453,Import file,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,551,1290,18,18,http://127.0.0.1:18083/routes/api/imports,453,0,0
-1797524402582,185,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-8,text,true,,481,923,18,18,http://127.0.0.1:18083/routes/api/imports,185,0,0
-1797524402722,49,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-16,text,true,,482,942,18,18,http://127.0.0.1:18083/routes/api/imports,49,0,0
-1797524402690,83,Delete route,204,,1. CRUD + import (USERS parallel users) 1-1,,true,,272,315,18,18,http://127.0.0.1:18083/routes/api/routes/98?version=1,0,0,0
-1797524402698,77,Delete route,204,,1. CRUD + import (USERS parallel users) 1-19,,true,,272,315,18,18,http://127.0.0.1:18083/routes/api/routes/97?version=1,0,0,0
-1797524402768,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,878,217,18,18,http://127.0.0.1:18083/routes/api/imports,6,0,0
-1797524402772,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,880,217,18,18,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402774,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,384,257,18,18,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-0&size=10,4,0,0
-1797524402672,107,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-20,text,true,,482,927,18,18,http://127.0.0.1:18083/routes/api/imports,106,0,0
-1797524402775,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,384,258,18,18,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-18&size=10,6,0,0
-1797524402779,3,Import history,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,880,217,18,18,http://127.0.0.1:18083/routes/api/imports,3,0,0
-1797524402779,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,13786,219,18,18,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402782,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,13786,219,18,18,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402786,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,5333,221,18,18,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402789,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,5333,221,17,17,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402301,504,Import file,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,551,1270,16,16,http://127.0.0.1:18083/routes/api/imports,503,0,0
-1797524402300,531,Import file,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,550,1257,16,16,http://127.0.0.1:18083/routes/api/imports,531,0,0
-1797524402775,83,Delete route,204,,1. CRUD + import (USERS parallel users) 1-8,,true,,272,315,16,16,http://127.0.0.1:18083/routes/api/routes/92?version=1,0,0,0
-1797524402300,557,Import file,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,551,1264,16,16,http://127.0.0.1:18083/routes/api/imports,557,0,0
-1797524402858,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,384,257,16,16,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-7&size=10,4,0,0
-1797524402834,35,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-2,text,true,,481,926,16,16,http://127.0.0.1:18083/routes/api/imports,34,0,0
-1797524402863,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,15352,219,16,16,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402807,66,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-7,text,true,,481,911,16,16,http://127.0.0.1:18083/routes/api/imports,66,0,0
-1797524402870,3,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,5819,221,16,16,http://127.0.0.1:18083/routes/api/coordinates,3,0,0
-1797524402870,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,877,217,16,16,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402874,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,878,217,15,15,http://127.0.0.1:18083/routes/api/imports,5,0,0
-1797524402779,114,Delete route,204,,1. CRUD + import (USERS parallel users) 1-16,,true,,272,316,15,15,http://127.0.0.1:18083/routes/api/routes/103?version=1,0,0,0
-1797524402301,592,Import file,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,551,1255,15,15,http://127.0.0.1:18083/routes/api/imports,592,0,0
-1797524402894,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,384,258,15,15,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-15&size=10,4,0,0
-1797524402899,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,15874,219,15,15,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402905,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,5981,221,15,15,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402300,616,Import file,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,552,1288,14,14,http://127.0.0.1:18083/routes/api/imports,615,0,0
-1797524402783,139,Delete route,204,,1. CRUD + import (USERS parallel users) 1-20,,true,,272,315,14,14,http://127.0.0.1:18083/routes/api/routes/88?version=1,0,0,0
-1797524402860,66,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-4,text,true,,481,940,14,14,http://127.0.0.1:18083/routes/api/imports,66,0,0
-1797524402923,3,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,384,258,14,14,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-19&size=10,3,0,0
-1797524402875,54,Delete route,204,,1. CRUD + import (USERS parallel users) 1-2,,true,,272,315,14,14,http://127.0.0.1:18083/routes/api/routes/93?version=1,0,0,0
-1797524402927,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,877,217,14,14,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402927,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,16402,219,14,14,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402895,38,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-5,text,true,,481,910,14,14,http://127.0.0.1:18083/routes/api/imports,37,0,0
-1797524402930,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,384,257,14,14,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-1&size=10,4,0,0
-1797524402934,3,Import history,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,877,217,14,14,http://127.0.0.1:18083/routes/api/imports,3,0,0
-1797524402933,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,6143,221,14,14,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402934,3,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,16402,219,14,14,http://127.0.0.1:18083/routes/api/locations,3,0,0
-1797524402939,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,6143,221,13,13,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402880,76,Delete route,204,,1. CRUD + import (USERS parallel users) 1-7,,true,,272,316,12,12,http://127.0.0.1:18083/routes/api/routes/102?version=1,0,0,0
-1797524402301,654,Import file,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,551,1272,12,12,http://127.0.0.1:18083/routes/api/imports,653,0,0
-1797524402956,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,384,257,12,12,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-6&size=10,5,0,0
-1797524402932,32,Delete route,204,,1. CRUD + import (USERS parallel users) 1-4,,true,,272,315,12,12,http://127.0.0.1:18083/routes/api/routes/90?version=1,0,0,0
-1797524402962,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,16936,219,12,12,http://127.0.0.1:18083/routes/api/locations,5,0,0
-1797524402454,516,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-3,text,true,,481,925,12,12,http://127.0.0.1:18083/routes/api/imports,516,0,0
-1797524402966,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,384,257,12,12,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-3&size=10,5,0,0
-1797524402970,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,6305,221,12,12,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524402971,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,876,217,12,12,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402973,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,16936,219,11,11,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402980,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,6305,221,11,11,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402938,64,Delete route,204,,1. CRUD + import (USERS parallel users) 1-5,,true,,272,315,10,10,http://127.0.0.1:18083/routes/api/routes/84?version=1,0,0,0
-1797524402301,700,Import file,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,551,1272,10,10,http://127.0.0.1:18083/routes/api/imports,699,0,0
-1797524403002,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,384,257,10,10,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-4&size=10,5,0,0
-1797524403008,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,17465,219,10,10,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403015,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,6467,221,10,10,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524402300,730,Import file,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,552,1273,9,9,http://127.0.0.1:18083/routes/api/imports,729,0,0
-1797524402300,750,Import file,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,551,1284,9,9,http://127.0.0.1:18083/routes/api/imports,750,0,0
-1797524403004,57,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-17,text,true,,482,929,9,9,http://127.0.0.1:18083/routes/api/imports,56,0,0
-1797524403032,34,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-15,text,true,,482,919,9,9,http://127.0.0.1:18083/routes/api/imports,33,0,0
-1797524403062,3,Import history,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,879,217,9,9,http://127.0.0.1:18083/routes/api/imports,3,0,0
-1797524403066,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,879,217,9,9,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524402957,115,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-11,text,true,,482,939,9,9,http://127.0.0.1:18083/routes/api/imports,114,0,0
-1797524403073,2,Import history,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,880,217,9,9,http://127.0.0.1:18083/routes/api/imports,2,0,0
-1797524402300,798,Import file,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,552,1267,9,9,http://127.0.0.1:18083/routes/api/imports,798,0,0
-1797524402977,122,Delete route,204,,1. CRUD + import (USERS parallel users) 1-3,,true,,272,316,9,9,http://127.0.0.1:18083/routes/api/routes/100?version=1,0,0,0
-1797524403099,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,384,257,9,9,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-2&size=10,4,0,0
-1797524403077,29,Delete route,204,,1. CRUD + import (USERS parallel users) 1-11,,true,,272,315,9,9,http://127.0.0.1:18083/routes/api/routes/95?version=1,0,0,0
-1797524403106,3,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,384,258,9,9,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-10&size=10,3,0,0
-1797524402756,354,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-13,text,true,,482,929,9,9,http://127.0.0.1:18083/routes/api/imports,354,0,0
-1797524403104,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,19043,219,9,9,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403111,3,Import history,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,879,217,9,9,http://127.0.0.1:18083/routes/api/imports,3,0,0
-1797524403111,3,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,6953,221,9,9,http://127.0.0.1:18083/routes/api/coordinates,3,0,0
-1797524403110,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,19043,219,9,9,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524402518,602,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-12,text,true,,482,918,8,8,http://127.0.0.1:18083/routes/api/imports,602,0,0
-1797524403118,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,6953,221,8,8,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524403066,58,Delete route,204,,1. CRUD + import (USERS parallel users) 1-17,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/85?version=1,0,0,0
-1797524402918,207,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-18,text,true,,482,915,7,7,http://127.0.0.1:18083/routes/api/imports,206,0,0
-1797524403072,54,Delete route,204,,1. CRUD + import (USERS parallel users) 1-15,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/91?version=1,0,0,0
-1797524403122,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,879,217,7,7,http://127.0.0.1:18083/routes/api/imports,5,0,0
-1797524403125,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,384,258,7,7,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-16&size=10,4,0,0
-1797524403126,3,Import history,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,881,217,7,7,http://127.0.0.1:18083/routes/api/imports,3,0,0
-1797524403126,4,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,384,258,7,7,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-14&size=10,4,0,0
-1797524403053,78,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-10,text,true,,481,931,7,7,http://127.0.0.1:18083/routes/api/imports,77,0,0
-1797524403115,21,Delete route,204,,1. CRUD + import (USERS parallel users) 1-13,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/99?version=1,0,0,0
-1797524403131,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,878,217,7,7,http://127.0.0.1:18083/routes/api/imports,4,0,0
-1797524403130,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,19043,219,7,7,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403130,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,19043,219,7,7,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403129,9,Delete route,204,,1. CRUD + import (USERS parallel users) 1-12,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/89?version=1,0,0,0
-1797524403130,10,Delete route,204,,1. CRUD + import (USERS parallel users) 1-18,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/94?version=1,0,0,0
-1797524403136,9,Delete route,204,,1. CRUD + import (USERS parallel users) 1-10,,true,,272,315,7,7,http://127.0.0.1:18083/routes/api/routes/96?version=1,0,0,0
-1797524403136,9,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,384,258,7,7,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-12&size=10,9,0,0
-1797524403100,45,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-14,text,true,,482,918,7,7,http://127.0.0.1:18083/routes/api/imports,45,0,0
-1797524403137,8,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,6953,221,7,7,http://127.0.0.1:18083/routes/api/coordinates,8,0,0
-1797524403137,9,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,6953,221,7,7,http://127.0.0.1:18083/routes/api/coordinates,9,0,0
-1797524403138,9,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,384,258,7,7,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-11&size=10,9,0,0
-1797524403140,9,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,384,258,5,5,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-17&size=10,9,0,0
-1797524403146,8,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,384,257,5,5,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-9&size=10,8,0,0
-1797524403147,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,19043,219,5,5,http://127.0.0.1:18083/routes/api/locations,5,0,0
-1797524403146,8,Import history,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,881,217,5,5,http://127.0.0.1:18083/routes/api/imports,8,0,0
-1797524403146,7,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,19043,219,5,5,http://127.0.0.1:18083/routes/api/locations,6,0,0
-1797524403150,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,19043,219,5,5,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403155,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,6953,221,5,5,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524403156,6,Delete route,204,,1. CRUD + import (USERS parallel users) 1-14,,true,,272,315,5,5,http://127.0.0.1:18083/routes/api/routes/87?version=1,0,0,0
-1797524403157,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,6953,221,5,5,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524403155,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,19043,219,5,5,http://127.0.0.1:18083/routes/api/locations,5,0,0
-1797524403156,6,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,6953,221,5,5,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
-1797524403162,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,384,258,2,2,http://127.0.0.1:18083/routes/api/routes?name=rollback-116ea4839e554510-13&size=10,6,0,0
-1797524403163,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,6953,221,2,2,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524403170,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,19043,219,1,1,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403176,3,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,6953,221,1,1,http://127.0.0.1:18083/routes/api/coordinates,3,0,0
-1797524403183,47,Register prep,201,,2. Prepare shared objects 2-1,text,true,,475,285,1,1,http://127.0.0.1:18083/routes/api/auth/register,47,0,1
-1797524403231,9,Create shared coordinates,201,,2. Prepare shared objects 2-1,text,true,,458,299,1,1,http://127.0.0.1:18083/routes/api/coordinates,9,0,0
-1797524403241,4,Create shared location,201,,2. Prepare shared objects 2-1,text,true,,487,328,1,1,http://127.0.0.1:18083/routes/api/locations,4,0,0
-1797524403246,3,Create route U (update race),201,,2. Prepare shared objects 2-1,text,true,,709,366,1,1,http://127.0.0.1:18083/routes/api/routes,3,0,0
-1797524403250,4,Create route D (delete race),201,,2. Prepare shared objects 2-1,text,true,,709,366,1,1,http://127.0.0.1:18083/routes/api/routes,3,0,0
-1797524403254,3,Create route M (mixed race),201,,2. Prepare shared objects 2-1,text,true,,708,365,1,1,http://127.0.0.1:18083/routes/api/routes,3,0,0
-1797524403258,17,Publish ids to other thread groups,200,OK,2. Prepare shared objects 2-1,text,true,,43,0,1,1,null,0,0,0
-1797524403281,60,Register race users,201,,3. Races: unique values and same-object update/delete 3-2,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,60,0,1
-1797524403281,70,Register race users,201,,3. Races: unique values and same-object update/delete 3-1,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,70,0,1
-1797524403281,73,Register race users,201,,3. Races: unique values and same-object update/delete 3-3,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,73,0,1
-1797524403283,73,Register race users,201,,3. Races: unique values and same-object update/delete 3-5,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,73,0,1
-1797524403282,77,Register race users,201,,3. Races: unique values and same-object update/delete 3-4,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,77,0,1
-1797524403293,67,Register race users,201,,3. Races: unique values and same-object update/delete 3-7,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,67,0,3
-1797524403284,80,Register race users,201,,3. Races: unique values and same-object update/delete 3-8,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,80,0,1
-1797524403284,81,Register race users,201,,3. Races: unique values and same-object update/delete 3-6,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,81,0,2
-1797524403366,6,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
-1797524403366,7,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
-1797524403366,4,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524403366,7,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
-1797524403366,5,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524403366,6,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
-1797524403366,5,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
-1797524403366,4,RACE same coordinates,201,,3. Races: unique values and same-object update/delete 3-7,text,true,,459,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
-1797524403393,10,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,10,0,0
-1797524403393,12,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,12,0,0
-1797524403393,9,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,9,0,0
-1797524403393,15,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,15,0,0
-1797524403393,14,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,13,0,0
-1797524403393,6,RACE same location name,201,,3. Races: unique values and same-object update/delete 3-6,text,true,,485,326,8,8,http://127.0.0.1:18083/routes/api/locations,6,0,0
-1797524403393,7,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,7,0,0
-1797524403393,16,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,16,0,0
-1797524403411,13,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,13,0,0
-1797524403411,15,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,15,0,0
-1797524403411,12,RACE same route name,201,,3. Races: unique values and same-object update/delete 3-4,text,true,,709,364,8,8,http://127.0.0.1:18083/routes/api/routes,12,0,0
-1797524403411,14,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,14,0,0
-1797524403411,13,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,13,0,0
-1797524403411,15,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,14,0,0
-1797524403411,16,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,16,0,0
-1797524403411,12,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,12,0,0
-1797524403448,46,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,482,757,8,8,http://127.0.0.1:18083/routes/api/imports,46,0,0
-1797524403448,46,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,482,760,8,8,http://127.0.0.1:18083/routes/api/imports,46,0,0
-1797524403448,36,RACE same import file,201,,3. Races: unique values and same-object update/delete 3-6,text,true,,547,751,8,8,http://127.0.0.1:18083/routes/api/imports,36,0,0
-1797524403448,51,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,482,739,8,8,http://127.0.0.1:18083/routes/api/imports,50,0,0
-1797524403448,51,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,482,740,8,8,http://127.0.0.1:18083/routes/api/imports,50,0,0
-1797524403448,57,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,482,766,8,8,http://127.0.0.1:18083/routes/api/imports,57,0,0
-1797524403448,73,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,482,748,8,8,http://127.0.0.1:18083/routes/api/imports,73,0,0
-1797524403448,88,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,482,748,8,8,http://127.0.0.1:18083/routes/api/imports,88,0,0
-1797524403537,6,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,6,0,0
-1797524403537,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,7,0,0
-1797524403537,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,7,0,0
-1797524403537,6,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,6,0,0
-1797524403537,6,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,6,0,0
-1797524403537,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,7,0,0
-1797524403537,5,RACE update same route,200,,3. Races: unique values and same-object update/delete 3-2,text,true,,653,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,5,0,0
-1797524403537,6,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/184,6,0,0
-1797524403551,7,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-7,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,7,0,0
-1797524403551,6,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-2,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,6,0,0
-1797524403551,6,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-6,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,6,0,0
-1797524403551,7,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-8,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,7,0,0
-1797524403551,5,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-4,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,5,0,0
-1797524403551,5,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-3,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,5,0,0
-1797524403551,4,RACE delete same route,204,,3. Races: unique values and same-object update/delete 3-5,,true,,272,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,0,0,0
-1797524403551,8,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-1,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/185?version=0,8,0,0
-1797524403565,45,Register mixed users,201,,4. Mixed update and delete 4-2,text,true,,474,284,2,2,http://127.0.0.1:18083/routes/api/auth/register,45,0,1
-1797524403565,48,Register mixed users,201,,4. Mixed update and delete 4-1,text,true,,474,284,2,2,http://127.0.0.1:18083/routes/api/auth/register,48,0,1
-1797524403619,4,RACE update versus delete,200,,4. Mixed update and delete 4-1,text,true,,653,390,2,2,http://127.0.0.1:18083/routes/api/routes/186?version=0,4,0,0
-1797524403619,4,RACE update versus delete,409,,4. Mixed update and delete 4-2,text,true,,476,393,2,2,http://127.0.0.1:18083/routes/api/routes/186?version=0,4,0,0
-1797524403645,46,Register ver,201,,5. Verify outcome 5-1,text,true,,474,284,1,1,http://127.0.0.1:18083/routes/api/auth/register,46,0,1
-1797524403692,1,Check: exactly one winner in every race,200,,5. Verify outcome 5-1,text,true,,361,215,1,1,http://127.0.0.1:18083/routes/api/state,1,0,0
-1797524403704,12,Check persisted uniqueness: route and import,200,,5. Verify outcome 5-1,text,true,,24961,256,1,1,http://127.0.0.1:18083/routes/api/operations/name-contains?part=116ea4839e554510,12,0,0
-1797524403730,3,Check persisted uniqueness: location,200,,5. Verify outcome 5-1,text,true,,19304,219,1,1,http://127.0.0.1:18083/routes/api/locations,3,0,0
-1797524403743,3,Check persisted uniqueness: coordinates,200,,5. Verify outcome 5-1,text,true,,7116,221,1,1,http://127.0.0.1:18083/routes/api/coordinates,3,0,0
-1797524403759,2,Check: route U changed exactly once,200,,5. Verify outcome 5-1,text,true,,653,220,1,1,http://127.0.0.1:18083/routes/api/routes/184,2,0,0
-1797524403773,3,Check: route D is deleted,404,,5. Verify outcome 5-1,text,true,,406,220,1,1,http://127.0.0.1:18083/routes/api/routes/185,3,0,0
-1797524403777,2,Check: mixed race persisted exactly one outcome,200,,5. Verify outcome 5-1,text,true,,653,220,1,1,http://127.0.0.1:18083/routes/api/routes/186,2,0,0
+1797531231338,699,Initialize unique run data,200,OK,0. Initialize run 1-1,text,true,,4,0,1,1,null,0,0,0
+1797531232135,271,Register crud,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,271,0,28
+1797531232135,224,Register crud,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,223,0,28
+1797531232135,164,Register crud,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,164,0,29
+1797531232135,236,Register crud,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,236,0,29
+1797531232135,163,Register crud,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,156,0,28
+1797531232135,163,Register crud,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,153,0,28
+1797531232135,165,Register crud,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,152,0,28
+1797531232135,173,Register crud,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,173,0,28
+1797531232135,177,Register crud,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,177,0,28
+1797531232135,163,Register crud,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,152,0,28
+1797531232135,277,Register crud,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,277,0,29
+1797531232135,163,Register crud,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,152,0,28
+1797531232135,260,Register crud,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,260,0,28
+1797531232135,168,Register crud,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,168,0,28
+1797531232135,290,Register crud,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,290,0,28
+1797531232135,306,Register crud,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,306,0,28
+1797531232135,324,Register crud,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,324,0,28
+1797531232135,334,Register crud,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,475,285,20,20,http://127.0.0.1:18083/routes/api/auth/register,334,0,28
+1797531232135,341,Register crud,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,341,0,28
+1797531232422,58,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,452,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,58,0,0
+1797531232418,60,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,452,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,60,0,0
+1797531232412,24,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,24,0,0
+1797531232410,34,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,33,0,0
+1797531232409,40,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,40,0,0
+1797531232409,19,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,19,0,0
+1797531232415,56,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,453,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,56,0,0
+1797531232414,50,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,50,0,0
+1797531232409,25,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,24,0,0
+1797531232416,57,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,453,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,57,0,0
+1797531232410,46,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,46,0,0
+1797531232411,55,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,55,0,0
+1797531232416,23,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,451,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,23,0,0
+1797531232409,22,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,450,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,22,0,0
+1797531232135,349,Register crud,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,476,286,20,20,http://127.0.0.1:18083/routes/api/auth/register,349,0,28
+1797531232427,63,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,452,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,63,0,0
+1797531232443,49,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,452,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,49,0,0
+1797531232482,16,Create location,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,16,0,0
+1797531232483,20,Create location,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,20,0,0
+1797531232460,46,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,453,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,46,0,0
+1797531232484,27,Create location,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,27,0,0
+1797531232472,42,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,452,293,20,20,http://127.0.0.1:18083/routes/api/coordinates,42,0,0
+1797531232478,38,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,453,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,38,0,0
+1797531232482,39,Create location,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,39,0,0
+1797531232482,45,Create location,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,44,0,0
+1797531232484,47,Create location,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,47,0,0
+1797531232482,53,Create location,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,53,0,0
+1797531232484,58,Create location,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,58,0,0
+1797531232483,64,Create location,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,64,0,0
+1797531232484,72,Create location,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,72,0,0
+1797531232485,75,Create location,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,75,0,0
+1797531232485,81,Create location,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,81,0,0
+1797531232485,88,Create location,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,88,0,0
+1797531232488,90,Create location,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,90,0,0
+1797531232488,92,Create coordinates,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,453,294,20,20,http://127.0.0.1:18083/routes/api/coordinates,92,0,0
+1797531232491,95,Create location,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,94,0,0
+1797531232493,97,Create location,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,96,0,0
+1797531232499,94,Create route,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,692,362,20,20,http://127.0.0.1:18083/routes/api/routes,94,0,0
+1797531232507,91,Create location,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,91,0,0
+1797531232512,94,Create route,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,695,363,20,20,http://127.0.0.1:18083/routes/api/routes,94,0,0
+1797531232504,105,Create route,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,691,361,20,20,http://127.0.0.1:18083/routes/api/routes,105,0,0
+1797531232515,100,Create location,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,482,323,20,20,http://127.0.0.1:18083/routes/api/locations,100,0,0
+1797531232590,31,Create route,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,692,362,20,20,http://127.0.0.1:18083/routes/api/routes,31,0,0
+1797531232522,102,Create route,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,695,363,20,20,http://127.0.0.1:18083/routes/api/routes,102,0,0
+1797531232528,110,Create route,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,110,0,0
+1797531232532,109,Create route,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,109,0,0
+1797531232536,116,Create route,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,692,362,20,20,http://127.0.0.1:18083/routes/api/routes,116,0,0
+1797531232543,120,Create route,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,696,362,20,20,http://127.0.0.1:18083/routes/api/routes,120,0,0
+1797531232557,118,Create route,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,696,362,20,20,http://127.0.0.1:18083/routes/api/routes,118,0,0
+1797531232548,141,Create route,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,693,362,20,20,http://127.0.0.1:18083/routes/api/routes,141,0,0
+1797531232561,132,Create route,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,696,362,20,20,http://127.0.0.1:18083/routes/api/routes,132,0,0
+1797531232622,82,Update route,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/95,82,0,0
+1797531232581,130,Create location,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,129,0,0
+1797531232625,92,Update route,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/96,92,0,0
+1797531232653,69,Update route,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/99,69,0,0
+1797531232677,55,Update route,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/101,55,0,0
+1797531232610,126,Update route,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,639,377,20,20,http://127.0.0.1:18083/routes/api/routes/94,126,0,0
+1797531232690,52,Update route,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,640,379,20,20,http://127.0.0.1:18083/routes/api/routes/102,52,0,0
+1797531232694,53,Update route,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/103,53,0,0
+1797531232594,157,Update route,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/92,157,0,0
+1797531232664,100,Update route,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/100,95,0,0
+1797531232579,205,Create route,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,205,0,0
+1797531232574,214,Create route,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,214,0,0
+1797531232642,149,Update route,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/98,149,0,0
+1797531232639,155,Update route,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,642,378,20,20,http://127.0.0.1:18083/routes/api/routes/97,155,0,0
+1797531232712,88,Create route,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,697,363,20,20,http://127.0.0.1:18083/routes/api/routes,87,0,0
+1797531232789,13,Update route,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/105,13,0,0
+1797531232607,206,Update route,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,643,379,20,20,http://127.0.0.1:18083/routes/api/routes/93,206,0,0
+1797531232598,218,Create route,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,697,363,20,20,http://127.0.0.1:18083/routes/api/routes,218,0,0
+1797531232567,253,Create route,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,693,361,20,20,http://127.0.0.1:18083/routes/api/routes,253,0,0
+1797531232785,40,Update route,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/104,40,0,0
+1797531232616,212,Create route,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,212,0,0
+1797531232586,246,Create route,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,694,362,20,20,http://127.0.0.1:18083/routes/api/routes,246,0,0
+1797531232817,19,Update route,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,644,380,20,20,http://127.0.0.1:18083/routes/api/routes/107,19,0,0
+1797531232517,324,Create location,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,483,324,20,20,http://127.0.0.1:18083/routes/api/locations,324,0,0
+1797531232829,15,Update route,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,641,379,20,20,http://127.0.0.1:18083/routes/api/routes/109,15,0,0
+1797531232801,45,Update route,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,644,380,20,20,http://127.0.0.1:18083/routes/api/routes/106,45,0,0
+1797531232821,29,Update route,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,640,378,20,20,http://127.0.0.1:18083/routes/api/routes/108,29,0,0
+1797531232833,21,Update route,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,641,379,20,20,http://127.0.0.1:18083/routes/api/routes/110,21,0,0
+1797531232842,17,Create route,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,697,363,20,20,http://127.0.0.1:18083/routes/api/routes,17,0,0
+1797531232859,7,Update route,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,644,380,20,20,http://127.0.0.1:18083/routes/api/routes/111,7,0,0
+1797531232748,21,List routes,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,21,0,0
+1797531232844,9,List routes,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,3081,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,9,0,0
+1797531232814,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,1981,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
+1797531232733,18,List routes,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,18,0,0
+1797531232847,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,3081,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
+1797531232866,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,3477,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
+1797531232765,17,List routes,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,17,0,0
+1797531232723,24,List routes,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,24,0,0
+1797531232737,17,List routes,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,16,0,0
+1797531232795,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,1586,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
+1797531232856,10,List routes,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,3477,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,10,0,0
+1797531232803,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,1586,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
+1797531232826,6,List routes,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,2771,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,6,0,0
+1797531232836,7,List routes,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,3081,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,7,0,0
+1797531232791,9,List routes,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,1245,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,9,0,0
+1797531232851,8,List routes,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,3081,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,8,0,0
+1797531232753,22,List routes,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,22,0,0
+1797531232743,20,List routes,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,17,0,0
+1797531232718,24,List routes,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,24,0,0
+1797531232705,42,List routes,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,4270,260,20,20,http://127.0.0.1:18083/routes/api/routes?page=1000000&size=10&sort=id&direction=desc,42,0,0
+1797531232973,87,Import file,201,,1. CRUD + import (USERS parallel users) 1-20,text,true,,551,1266,20,20,http://127.0.0.1:18083/routes/api/imports,86,0,0
+1797531232973,121,Import file,201,,1. CRUD + import (USERS parallel users) 1-19,text,true,,551,1275,20,20,http://127.0.0.1:18083/routes/api/imports,120,0,0
+1797531232973,160,Import file,201,,1. CRUD + import (USERS parallel users) 1-3,text,true,,550,1275,20,20,http://127.0.0.1:18083/routes/api/imports,160,0,0
+1797531232973,223,Import file,201,,1. CRUD + import (USERS parallel users) 1-16,text,true,,551,1287,20,20,http://127.0.0.1:18083/routes/api/imports,223,0,0
+1797531232973,253,Import file,201,,1. CRUD + import (USERS parallel users) 1-9,text,true,,549,1268,20,20,http://127.0.0.1:18083/routes/api/imports,252,0,0
+1797531233143,97,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-20,text,true,,482,918,20,20,http://127.0.0.1:18083/routes/api/imports,97,0,0
+1797531232973,300,Import file,201,,1. CRUD + import (USERS parallel users) 1-12,text,true,,551,1275,20,20,http://127.0.0.1:18083/routes/api/imports,300,0,0
+1797531233199,107,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-16,text,true,,482,932,20,20,http://127.0.0.1:18083/routes/api/imports,106,0,0
+1797531233258,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,880,217,20,20,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233308,7,Import history,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,879,217,20,20,http://127.0.0.1:18083/routes/api/imports,7,0,0
+1797531233320,5,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,1176,225,20,20,http://127.0.0.1:18083/routes/api/imports/41/file,5,0,0
+1797531233319,6,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,1176,225,20,20,http://127.0.0.1:18083/routes/api/imports/38/file,6,0,0
+1797531232973,367,Import file,201,,1. CRUD + import (USERS parallel users) 1-8,text,true,,551,1258,20,20,http://127.0.0.1:18083/routes/api/imports,366,0,0
+1797531233340,7,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-16,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/45/file,7,0,0
+1797531233341,6,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-20,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/43/file,6,0,0
+1797531233229,132,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-9,text,true,,481,917,20,20,http://127.0.0.1:18083/routes/api/imports,131,0,0
+1797531233362,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,876,217,20,20,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233143,235,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-19,text,true,,482,917,20,20,http://127.0.0.1:18083/routes/api/imports,235,0,0
+1797531233369,9,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,1165,225,20,20,http://127.0.0.1:18083/routes/api/imports/42/file,9,0,0
+1797531233379,5,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-9,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/47/file,5,0,0
+1797531233379,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,879,217,20,20,http://127.0.0.1:18083/routes/api/imports,5,0,0
+1797531233386,5,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,1176,225,20,20,http://127.0.0.1:18083/routes/api/imports/39/file,5,0,0
+1797531233392,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-19,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/48/file,4,0,0
+1797531232973,431,Import file,201,,1. CRUD + import (USERS parallel users) 1-10,text,true,,552,1285,20,20,http://127.0.0.1:18083/routes/api/imports,430,0,0
+1797531232973,461,Import file,201,,1. CRUD + import (USERS parallel users) 1-18,text,true,,552,1279,20,20,http://127.0.0.1:18083/routes/api/imports,460,0,0
+1797531232973,496,Import file,201,,1. CRUD + import (USERS parallel users) 1-4,text,true,,550,1269,20,20,http://127.0.0.1:18083/routes/api/imports,496,0,0
+1797531233384,93,Delete route,204,,1. CRUD + import (USERS parallel users) 1-9,,true,,272,315,20,20,http://127.0.0.1:18083/routes/api/routes/95?version=1,0,0,0
+1797531233407,75,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-10,text,true,,481,931,20,20,http://127.0.0.1:18083/routes/api/imports,74,0,0
+1797531233484,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,879,217,20,20,http://127.0.0.1:18083/routes/api/imports,5,0,0
+1797531233436,56,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-18,text,true,,482,924,20,20,http://127.0.0.1:18083/routes/api/imports,55,0,0
+1797531233490,9,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,1169,225,20,20,http://127.0.0.1:18083/routes/api/imports/49/file,9,0,0
+1797531233494,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,881,217,20,20,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233501,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-10,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/52/file,4,0,0
+1797531233487,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,384,257,20,20,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-8&size=10,5,0,0
+1797531233501,9,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,1178,225,20,20,http://127.0.0.1:18083/routes/api/imports/50/file,9,0,0
+1797531233511,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-18,text,true,,443,225,20,20,http://127.0.0.1:18083/routes/api/imports/53/file,4,0,0
+1797531232973,551,Import file,201,,1. CRUD + import (USERS parallel users) 1-6,text,true,,549,1271,20,20,http://127.0.0.1:18083/routes/api/imports,550,0,0
+1797531233397,129,Delete route,204,,1. CRUD + import (USERS parallel users) 1-19,,true,,272,316,20,20,http://127.0.0.1:18083/routes/api/routes/101?version=1,0,0,0
+1797531233526,9,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,384,258,20,20,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-18&size=10,9,0,0
+1797531233508,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,14711,219,20,20,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531233536,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,15233,219,20,20,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531232973,595,Import file,201,,1. CRUD + import (USERS parallel users) 1-2,text,true,,551,1279,20,20,http://127.0.0.1:18083/routes/api/imports,594,0,0
+1797531233348,221,Delete route,204,,1. CRUD + import (USERS parallel users) 1-20,,true,,272,316,20,20,http://127.0.0.1:18083/routes/api/routes/103?version=1,0,0,0
+1797531233547,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-19,text,true,,6849,221,20,20,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233547,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-9,text,true,,6849,221,20,20,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233570,8,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,384,258,18,18,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-19&size=10,7,0,0
+1797531233506,76,Delete route,204,,1. CRUD + import (USERS parallel users) 1-10,,true,,272,315,18,18,http://127.0.0.1:18083/routes/api/routes/93?version=1,0,0,0
+1797531233343,245,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-8,text,true,,481,913,18,18,http://127.0.0.1:18083/routes/api/imports,245,0,0
+1797531233583,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,384,257,18,18,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-9&size=10,7,0,0
+1797531233590,9,Import history,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,877,217,18,18,http://127.0.0.1:18083/routes/api/imports,9,0,0
+1797531233579,9,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,15755,219,18,18,http://127.0.0.1:18083/routes/api/locations,9,0,0
+1797531233590,9,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,15755,219,18,18,http://127.0.0.1:18083/routes/api/locations,9,0,0
+1797531233528,79,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-6,text,true,,481,938,18,18,http://127.0.0.1:18083/routes/api/imports,77,0,0
+1797531233601,6,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-20,text,true,,7011,221,18,18,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531233602,7,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-10,text,true,,7011,221,18,18,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
+1797531233600,11,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,1169,225,17,17,http://127.0.0.1:18083/routes/api/imports/46/file,11,0,0
+1797531233614,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-8,text,true,,443,225,16,16,http://127.0.0.1:18083/routes/api/imports/56/file,4,0,0
+1797531233608,10,Import history,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,876,217,16,16,http://127.0.0.1:18083/routes/api/imports,10,0,0
+1797531233620,11,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,1165,225,16,16,http://127.0.0.1:18083/routes/api/imports/54/file,11,0,0
+1797531233633,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-6,text,true,,443,225,16,16,http://127.0.0.1:18083/routes/api/imports/57/file,4,0,0
+1797531233348,305,Delete route,204,,1. CRUD + import (USERS parallel users) 1-16,,true,,272,315,16,16,http://127.0.0.1:18083/routes/api/routes/96?version=1,0,0,0
+1797531232973,679,Import file,201,,1. CRUD + import (USERS parallel users) 1-14,text,true,,552,1294,16,16,http://127.0.0.1:18083/routes/api/imports,678,0,0
+1797531233516,139,Delete route,204,,1. CRUD + import (USERS parallel users) 1-18,,true,,272,316,16,16,http://127.0.0.1:18083/routes/api/routes/111?version=1,0,0,0
+1797531233653,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,384,258,16,16,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-15&size=10,6,0,0
+1797531233655,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,384,258,16,16,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-17&size=10,7,0,0
+1797531233661,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,16283,219,16,16,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531233663,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,16283,219,16,16,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531233671,7,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-16,text,true,,7173,221,16,16,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
+1797531233673,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-18,text,true,,7173,221,16,16,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233637,59,Delete route,204,,1. CRUD + import (USERS parallel users) 1-6,,true,,272,316,14,14,http://127.0.0.1:18083/routes/api/routes/108?version=1,0,0,0
+1797531232973,723,Import file,201,,1. CRUD + import (USERS parallel users) 1-5,text,true,,551,1282,14,14,http://127.0.0.1:18083/routes/api/imports,722,0,0
+1797531233697,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,384,257,14,14,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-5&size=10,5,0,0
+1797531233704,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,16811,219,14,14,http://127.0.0.1:18083/routes/api/locations,5,0,0
+1797531233714,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-6,text,true,,7335,221,14,14,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233655,70,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-14,text,true,,482,919,13,13,http://127.0.0.1:18083/routes/api/imports,70,0,0
+1797531233727,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,879,217,13,13,http://127.0.0.1:18083/routes/api/imports,4,0,0
+1797531233732,6,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,1178,225,13,13,http://127.0.0.1:18083/routes/api/imports/58/file,6,0,0
+1797531233739,3,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-14,text,true,,443,225,13,13,http://127.0.0.1:18083/routes/api/imports/60/file,3,0,0
+1797531232973,771,Import file,201,,1. CRUD + import (USERS parallel users) 1-7,text,true,,550,1284,13,13,http://127.0.0.1:18083/routes/api/imports,771,0,0
+1797531233619,127,Delete route,204,,1. CRUD + import (USERS parallel users) 1-8,,true,,272,315,13,13,http://127.0.0.1:18083/routes/api/routes/99?version=1,0,0,0
+1797531233746,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,384,257,13,13,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-7&size=10,6,0,0
+1797531233753,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,17334,219,13,13,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531233743,21,Delete route,204,,1. CRUD + import (USERS parallel users) 1-14,,true,,272,315,13,13,http://127.0.0.1:18083/routes/api/routes/98?version=1,0,0,0
+1797531233143,621,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-3,text,true,,481,937,13,13,http://127.0.0.1:18083/routes/api/imports,620,0,0
+1797531233766,8,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,384,258,13,13,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-13&size=10,8,0,0
+1797531233765,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-8,text,true,,7497,221,13,13,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233766,8,Import history,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,876,217,13,13,http://127.0.0.1:18083/routes/api/imports,8,0,0
+1797531233472,311,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-4,text,true,,481,923,12,12,http://127.0.0.1:18083/routes/api/imports,311,0,0
+1797531233775,9,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,17334,219,12,12,http://127.0.0.1:18083/routes/api/locations,9,0,0
+1797531233785,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,877,217,12,12,http://127.0.0.1:18083/routes/api/imports,5,0,0
+1797531233775,17,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,1167,225,12,12,http://127.0.0.1:18083/routes/api/imports/40/file,17,0,0
+1797531233786,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-14,text,true,,7497,221,12,12,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531233792,5,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-3,text,true,,443,225,11,11,http://127.0.0.1:18083/routes/api/imports/62/file,5,0,0
+1797531233277,524,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-12,text,true,,482,914,11,11,http://127.0.0.1:18083/routes/api/imports,524,0,0
+1797531233792,12,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,1167,225,11,11,http://127.0.0.1:18083/routes/api/imports/51/file,12,0,0
+1797531233803,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,879,217,11,11,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233805,5,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-4,text,true,,443,225,11,11,http://127.0.0.1:18083/routes/api/imports/63/file,5,0,0
+1797531233810,8,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,1176,225,11,11,http://127.0.0.1:18083/routes/api/imports/44/file,8,0,0
+1797531233820,7,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-12,text,true,,443,225,11,11,http://127.0.0.1:18083/routes/api/imports/64/file,7,0,0
+1797531232973,861,Import file,201,,1. CRUD + import (USERS parallel users) 1-17,text,true,,551,1293,11,11,http://127.0.0.1:18083/routes/api/imports,861,0,0
+1797531232973,893,Import file,201,,1. CRUD + import (USERS parallel users) 1-1,text,true,,550,1260,11,11,http://127.0.0.1:18083/routes/api/imports,893,0,0
+1797531233798,76,Delete route,204,,1. CRUD + import (USERS parallel users) 1-3,,true,,272,316,11,11,http://127.0.0.1:18083/routes/api/routes/109?version=1,0,0,0
+1797531233874,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,384,257,11,11,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-2&size=10,6,0,0
+1797531233748,133,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-7,text,true,,481,910,11,11,http://127.0.0.1:18083/routes/api/imports,132,0,0
+1797531233881,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,876,217,11,11,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233837,53,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-17,text,true,,482,938,11,11,http://127.0.0.1:18083/routes/api/imports,53,0,0
+1797531233881,8,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,18384,219,11,11,http://127.0.0.1:18083/routes/api/locations,8,0,0
+1797531233892,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-3,text,true,,7821,221,11,11,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531233889,8,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,1167,225,11,11,http://127.0.0.1:18083/routes/api/imports/61/file,8,0,0
+1797531233898,6,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-7,text,true,,443,225,10,10,http://127.0.0.1:18083/routes/api/imports/67/file,6,0,0
+1797531233891,13,Import history,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,879,217,10,10,http://127.0.0.1:18083/routes/api/imports,13,0,0
+1797531233905,6,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,1176,225,10,10,http://127.0.0.1:18083/routes/api/imports/65/file,6,0,0
+1797531233913,3,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-17,text,true,,443,225,10,10,http://127.0.0.1:18083/routes/api/imports/68/file,3,0,0
+1797531233811,119,Delete route,204,,1. CRUD + import (USERS parallel users) 1-4,,true,,272,316,10,10,http://127.0.0.1:18083/routes/api/routes/104?version=1,0,0,0
+1797531232973,956,Import file,201,,1. CRUD + import (USERS parallel users) 1-15,text,true,,552,1282,10,10,http://127.0.0.1:18083/routes/api/imports,955,0,0
+1797531233931,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,384,257,10,10,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-3&size=10,6,0,0
+1797531233827,118,Delete route,204,,1. CRUD + import (USERS parallel users) 1-12,,true,,272,315,10,10,http://127.0.0.1:18083/routes/api/routes/97?version=1,0,0,0
+1797531233940,7,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,18912,219,10,10,http://127.0.0.1:18083/routes/api/locations,7,0,0
+1797531233946,13,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,384,258,10,10,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-11&size=10,13,0,0
+1797531233951,8,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-4,text,true,,7983,221,10,10,http://127.0.0.1:18083/routes/api/coordinates,8,0,0
+1797531233869,93,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-1,text,true,,481,910,9,9,http://127.0.0.1:18083/routes/api/imports,92,0,0
+1797531233963,6,Import history,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,876,217,9,9,http://127.0.0.1:18083/routes/api/imports,6,0,0
+1797531233961,9,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,18912,219,9,9,http://127.0.0.1:18083/routes/api/locations,9,0,0
+1797531233972,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-12,text,true,,7983,221,9,9,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531233971,7,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,1167,225,9,9,http://127.0.0.1:18083/routes/api/imports/66/file,7,0,0
+1797531233979,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-1,text,true,,443,225,8,8,http://127.0.0.1:18083/routes/api/imports/70/file,4,0,0
+1797531232973,1018,Import file,201,,1. CRUD + import (USERS parallel users) 1-13,text,true,,551,1293,8,8,http://127.0.0.1:18083/routes/api/imports,1017,0,0
+1797531233917,75,Delete route,204,,1. CRUD + import (USERS parallel users) 1-17,,true,,272,316,8,8,http://127.0.0.1:18083/routes/api/routes/102?version=1,0,0,0
+1797531233905,89,Delete route,204,,1. CRUD + import (USERS parallel users) 1-7,,true,,272,316,8,8,http://127.0.0.1:18083/routes/api/routes/105?version=1,0,0,0
+1797531233983,14,Delete route,204,,1. CRUD + import (USERS parallel users) 1-1,,true,,272,315,8,8,http://127.0.0.1:18083/routes/api/routes/92?version=1,0,0,0
+1797531233992,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,384,258,8,8,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-16&size=10,7,0,0
+1797531233994,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,384,257,8,8,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-6&size=10,7,0,0
+1797531233997,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,384,257,8,8,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-0&size=10,6,0,0
+1797531234000,7,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,19440,219,8,8,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531234002,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,19440,219,8,8,http://127.0.0.1:18083/routes/api/locations,5,0,0
+1797531234010,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-7,text,true,,8145,221,8,8,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234005,9,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,19440,219,8,8,http://127.0.0.1:18083/routes/api/locations,9,0,0
+1797531234010,6,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-17,text,true,,8145,221,8,8,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531233933,90,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-15,text,true,,482,941,6,6,http://127.0.0.1:18083/routes/api/imports,90,0,0
+1797531234017,6,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-1,text,true,,8145,221,6,6,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531234025,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,880,217,5,5,http://127.0.0.1:18083/routes/api/imports,4,0,0
+1797531234031,5,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,1178,225,5,5,http://127.0.0.1:18083/routes/api/imports/69/file,5,0,0
+1797531234037,3,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-15,text,true,,443,225,5,5,http://127.0.0.1:18083/routes/api/imports/72/file,3,0,0
+1797531232973,1073,Import file,201,,1. CRUD + import (USERS parallel users) 1-11,text,true,,552,1291,5,5,http://127.0.0.1:18083/routes/api/imports,1073,0,0
+1797531234041,18,Delete route,204,,1. CRUD + import (USERS parallel users) 1-15,,true,,272,316,5,5,http://127.0.0.1:18083/routes/api/routes/107?version=1,0,0,0
+1797531233572,487,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-2,text,true,,481,919,5,5,http://127.0.0.1:18083/routes/api/imports,486,0,0
+1797531234060,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,384,258,5,5,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-14&size=10,5,0,0
+1797531234060,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,877,217,5,5,http://127.0.0.1:18083/routes/api/imports,5,0,0
+1797531233994,74,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-13,text,true,,482,939,5,5,http://127.0.0.1:18083/routes/api/imports,73,0,0
+1797531234066,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,19968,219,5,5,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531234066,7,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,1169,225,5,5,http://127.0.0.1:18083/routes/api/imports/55/file,7,0,0
+1797531234069,5,Import history,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,880,217,5,5,http://127.0.0.1:18083/routes/api/imports,5,0,0
+1797531233699,378,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-5,text,true,,481,940,5,5,http://127.0.0.1:18083/routes/api/imports,378,0,0
+1797531234075,3,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-2,text,true,,443,225,5,5,http://127.0.0.1:18083/routes/api/imports/74/file,3,0,0
+1797531234075,5,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-15,text,true,,8307,221,5,5,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531234076,6,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,1176,225,4,4,http://127.0.0.1:18083/routes/api/imports/71/file,6,0,0
+1797531234078,4,Import history,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,877,217,4,4,http://127.0.0.1:18083/routes/api/imports,4,0,0
+1797531234079,5,Delete route,204,,1. CRUD + import (USERS parallel users) 1-2,,true,,272,316,4,4,http://127.0.0.1:18083/routes/api/routes/110?version=1,0,0,0
+1797531234083,3,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-13,text,true,,443,225,4,4,http://127.0.0.1:18083/routes/api/imports/75/file,3,0,0
+1797531234048,38,Reject duplicate in second record,409,,1. CRUD + import (USERS parallel users) 1-11,text,true,,482,926,4,4,http://127.0.0.1:18083/routes/api/imports,38,0,0
+1797531234084,6,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,1169,225,4,4,http://127.0.0.1:18083/routes/api/imports/59/file,6,0,0
+1797531234084,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,384,257,4,4,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-1&size=10,6,0,0
+1797531234087,7,Import history,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,880,217,4,4,http://127.0.0.1:18083/routes/api/imports,7,0,0
+1797531234091,4,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-5,text,true,,443,225,4,4,http://127.0.0.1:18083/routes/api/imports/76/file,4,0,0
+1797531234087,10,Delete route,204,,1. CRUD + import (USERS parallel users) 1-13,,true,,272,316,4,4,http://127.0.0.1:18083/routes/api/routes/100?version=1,0,0,0
+1797531234091,7,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,19968,219,4,4,http://127.0.0.1:18083/routes/api/locations,7,0,0
+1797531234095,8,Delete route,204,,1. CRUD + import (USERS parallel users) 1-5,,true,,272,315,4,4,http://127.0.0.1:18083/routes/api/routes/94?version=1,0,0,0
+1797531234095,9,Download imported file from MinIO,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,1178,225,4,4,http://127.0.0.1:18083/routes/api/imports/73/file,9,0,0
+1797531234098,6,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,384,258,4,4,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-12&size=10,6,0,0
+1797531234101,6,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-2,text,true,,8307,221,4,4,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531234105,5,Check rollback: failed import has no file in MinIO,404,,1. CRUD + import (USERS parallel users) 1-11,text,true,,443,225,3,3,http://127.0.0.1:18083/routes/api/imports/77/file,5,0,0
+1797531234103,7,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,384,257,3,3,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-4&size=10,7,0,0
+1797531234105,6,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,19968,219,3,3,http://127.0.0.1:18083/routes/api/locations,6,0,0
+1797531234110,5,Delete route,204,,1. CRUD + import (USERS parallel users) 1-11,,true,,272,316,3,3,http://127.0.0.1:18083/routes/api/routes/106?version=1,0,0,0
+1797531234111,5,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,19968,219,3,3,http://127.0.0.1:18083/routes/api/locations,5,0,0
+1797531234114,3,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-13,text,true,,8307,221,3,3,http://127.0.0.1:18083/routes/api/coordinates,3,0,0
+1797531234115,5,Check rollback: routes,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,384,258,2,2,http://127.0.0.1:18083/routes/api/routes?name=rollback-eccafe46835541ea-10&size=10,5,0,0
+1797531234118,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-5,text,true,,8307,221,2,2,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234121,4,Check rollback: locations,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,19968,219,1,1,http://127.0.0.1:18083/routes/api/locations,4,0,0
+1797531234127,4,Check rollback: coordinates,200,,1. CRUD + import (USERS parallel users) 1-11,text,true,,8307,221,1,1,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234135,53,Register prep,201,,2. Prepare shared objects 2-1,text,true,,475,285,1,1,http://127.0.0.1:18083/routes/api/auth/register,53,0,1
+1797531234189,4,Create shared coordinates,201,,2. Prepare shared objects 2-1,text,true,,458,299,1,1,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234194,4,Create shared location,201,,2. Prepare shared objects 2-1,text,true,,487,328,1,1,http://127.0.0.1:18083/routes/api/locations,4,0,0
+1797531234199,5,Create route U (update race),201,,2. Prepare shared objects 2-1,text,true,,709,366,1,1,http://127.0.0.1:18083/routes/api/routes,5,0,0
+1797531234204,6,Create route D (delete race),201,,2. Prepare shared objects 2-1,text,true,,709,366,1,1,http://127.0.0.1:18083/routes/api/routes,6,0,0
+1797531234210,5,Create route M (mixed race),201,,2. Prepare shared objects 2-1,text,true,,708,365,1,1,http://127.0.0.1:18083/routes/api/routes,5,0,0
+1797531234215,23,Publish ids to other thread groups,200,OK,2. Prepare shared objects 2-1,text,true,,43,0,1,1,null,0,0,0
+1797531234241,81,Register race users,201,,3. Races: unique values and same-object update/delete 3-1,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,81,0,0
+1797531234241,86,Register race users,201,,3. Races: unique values and same-object update/delete 3-2,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,86,0,0
+1797531234241,90,Register race users,201,,3. Races: unique values and same-object update/delete 3-3,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,90,0,1
+1797531234243,93,Register race users,201,,3. Races: unique values and same-object update/delete 3-7,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,93,0,3
+1797531234242,99,Register race users,201,,3. Races: unique values and same-object update/delete 3-6,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,99,0,1
+1797531234242,100,Register race users,201,,3. Races: unique values and same-object update/delete 3-5,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,100,0,0
+1797531234241,104,Register race users,201,,3. Races: unique values and same-object update/delete 3-4,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,103,0,1
+1797531234247,99,Register race users,201,,3. Races: unique values and same-object update/delete 3-8,text,true,,474,284,8,8,http://127.0.0.1:18083/routes/api/auth/register,99,0,1
+1797531234347,7,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
+1797531234347,6,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531234347,6,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,6,0,0
+1797531234347,5,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,5,0,0
+1797531234347,7,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,7,0,0
+1797531234347,8,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,8,0,0
+1797531234347,9,RACE same coordinates,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,441,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,9,0,0
+1797531234347,4,RACE same coordinates,201,,3. Races: unique values and same-object update/delete 3-7,text,true,,459,300,8,8,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234373,8,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,8,0,0
+1797531234373,14,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,14,0,0
+1797531234373,13,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,13,0,0
+1797531234373,7,RACE same location name,201,,3. Races: unique values and same-object update/delete 3-6,text,true,,485,326,8,8,http://127.0.0.1:18083/routes/api/locations,7,0,0
+1797531234373,10,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,10,0,0
+1797531234373,15,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,15,0,0
+1797531234373,17,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,17,0,0
+1797531234373,11,RACE same location name,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,463,326,8,8,http://127.0.0.1:18083/routes/api/locations,11,0,0
+1797531234390,13,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,13,0,0
+1797531234390,14,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,14,0,0
+1797531234390,15,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,15,0,0
+1797531234390,15,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,15,0,0
+1797531234390,17,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,17,0,0
+1797531234390,13,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,13,0,0
+1797531234390,17,RACE same route name,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,465,364,8,8,http://127.0.0.1:18083/routes/api/routes,16,0,0
+1797531234390,13,RACE same route name,201,,3. Races: unique values and same-object update/delete 3-8,text,true,,709,364,8,8,http://127.0.0.1:18083/routes/api/routes,13,0,0
+1797531234430,45,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,482,754,8,8,http://127.0.0.1:18083/routes/api/imports,44,0,0
+1797531234430,49,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,482,755,8,8,http://127.0.0.1:18083/routes/api/imports,48,0,0
+1797531234430,49,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,482,746,8,8,http://127.0.0.1:18083/routes/api/imports,48,0,0
+1797531234430,45,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-4,text,true,,482,746,8,8,http://127.0.0.1:18083/routes/api/imports,44,0,0
+1797531234430,45,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,482,751,8,8,http://127.0.0.1:18083/routes/api/imports,44,0,0
+1797531234430,45,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,482,769,8,8,http://127.0.0.1:18083/routes/api/imports,44,0,0
+1797531234430,36,RACE same import file,201,,3. Races: unique values and same-object update/delete 3-1,text,true,,547,739,8,8,http://127.0.0.1:18083/routes/api/imports,35,0,0
+1797531234430,68,RACE same import file,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,482,751,8,8,http://127.0.0.1:18083/routes/api/imports,67,0,0
+1797531234498,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-2,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,7,0,0
+1797531234498,9,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-7,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,9,0,0
+1797531234498,8,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-3,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,8,0,0
+1797531234498,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-5,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,7,0,0
+1797531234498,6,RACE update same route,200,,3. Races: unique values and same-object update/delete 3-4,text,true,,653,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,6,0,0
+1797531234498,9,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-1,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,8,0,0
+1797531234498,6,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-6,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,6,0,0
+1797531234498,7,RACE update same route,409,,3. Races: unique values and same-object update/delete 3-8,text,true,,476,380,8,8,http://127.0.0.1:18083/routes/api/routes/192,7,0,0
+1797531234515,7,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-6,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,7,0,0
+1797531234515,8,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-1,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,8,0,0
+1797531234515,6,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-7,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,6,0,0
+1797531234515,8,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-5,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,8,0,0
+1797531234515,9,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-4,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,9,0,0
+1797531234515,6,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-3,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,6,0,0
+1797531234515,6,RACE delete same route,404,,3. Races: unique values and same-object update/delete 3-2,text,true,,406,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,6,0,0
+1797531234515,5,RACE delete same route,204,,3. Races: unique values and same-object update/delete 3-8,,true,,272,316,8,8,http://127.0.0.1:18083/routes/api/routes/193?version=0,0,0,0
+1797531234534,64,Register mixed users,201,,4. Mixed update and delete 4-1,text,true,,474,284,2,2,http://127.0.0.1:18083/routes/api/auth/register,64,0,1
+1797531234534,66,Register mixed users,201,,4. Mixed update and delete 4-2,text,true,,474,284,2,2,http://127.0.0.1:18083/routes/api/auth/register,66,0,1
+1797531234607,4,RACE update versus delete,204,,4. Mixed update and delete 4-2,,true,,272,393,2,2,http://127.0.0.1:18083/routes/api/routes/194?version=0,0,0,0
+1797531234607,4,RACE update versus delete,404,,4. Mixed update and delete 4-1,text,true,,406,390,2,2,http://127.0.0.1:18083/routes/api/routes/194?version=0,4,0,0
+1797531234637,49,Register ver,201,,5. Verify outcome 5-1,text,true,,474,284,1,1,http://127.0.0.1:18083/routes/api/auth/register,49,0,1
+1797531234687,2,Check: exactly one winner in every race,200,,5. Verify outcome 5-1,text,true,,361,215,1,1,http://127.0.0.1:18083/routes/api/state,2,0,0
+1797531234702,17,Check persisted uniqueness: route and import,200,,5. Verify outcome 5-1,text,true,,24664,256,1,1,http://127.0.0.1:18083/routes/api/operations/name-contains?part=eccafe46835541ea,16,0,0
+1797531234736,5,Check persisted uniqueness: location,200,,5. Verify outcome 5-1,text,true,,20229,219,1,1,http://127.0.0.1:18083/routes/api/locations,5,0,0
+1797531234752,4,Check persisted uniqueness: coordinates,200,,5. Verify outcome 5-1,text,true,,8470,221,1,1,http://127.0.0.1:18083/routes/api/coordinates,4,0,0
+1797531234774,3,Check: route U changed exactly once,200,,5. Verify outcome 5-1,text,true,,653,220,1,1,http://127.0.0.1:18083/routes/api/routes/192,3,0,0
+1797531234797,4,Check: route D is deleted,404,,5. Verify outcome 5-1,text,true,,406,220,1,1,http://127.0.0.1:18083/routes/api/routes/193,4,0,0
+1797531234801,3,Check: mixed race persisted exactly one outcome,404,,5. Verify outcome 5-1,text,true,,406,220,1,1,http://127.0.0.1:18083/routes/api/routes/194,3,0,0

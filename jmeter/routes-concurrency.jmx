@@ -92,15 +92,18 @@ def rows = (1..3).collect { i -&gt; [
   from: [x: 0, y: 0, z: 0, name: 'imp-from-' + run + '-' + t + '-' + i],
   to: [x: 1, y: 1, z: 1, name: 'imp-to-' + run + '-' + t + '-' + i],
   distance: 10 + i, rating: i ] }
+def jsonText = groovy.json.JsonOutput.toJson(rows)
 def f = File.createTempFile('routelab-import-', '.json'); f.deleteOnExit()
-f.write(groovy.json.JsonOutput.toJson(rows), 'UTF-8')
-vars.put('IMPORT_FILE', f.absolutePath)</stringProp></JSR223PreProcessor>
+f.write(jsonText, 'UTF-8')
+vars.put('IMPORT_FILE', f.absolutePath)
+vars.put('EXPECTED_IMPORT_JSON', jsonText)</stringProp></JSR223PreProcessor>
 <hashTree/>
 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP status 201" enabled="true"><collectionProp name="Asserion.test_strings"><stringProp name="5529373083608967900">201</stringProp></collectionProp><stringProp name="Assertion.custom_message"/><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">33</intProp></ResponseAssertion>
 <hashTree/>
-<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Three imported routes" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">def row = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Three imported routes and stored MinIO metadata" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">def row = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
 assert row.id &amp;&amp; row.status == 'SUCCESS' &amp;&amp; row.added == 3
-vars.put('successImport', row.id)</stringProp></JSR223Assertion>
+assert row.fileAvailable == true &amp;&amp; row.fileName?.endsWith('.json')
+vars.put('successImport', row.id.toString())</stringProp></JSR223Assertion>
 <hashTree/>
 </hashTree>
 <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Reject duplicate in second record" enabled="true"><boolProp name="HTTPSampler.postBodyRaw">false</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><elementProp name="HTTPsampler.Files" elementType="HTTPFileArgs"><collectionProp name="HTTPFileArgs.files"><elementProp name="${IMPORT_FILE}" elementType="HTTPFileArg"><stringProp name="File.path">${IMPORT_FILE}</stringProp><stringProp name="File.paramname">file</stringProp><stringProp name="File.mimetype">application/json</stringProp></elementProp></collectionProp></elementProp><stringProp name="HTTPSampler.path">/routes/api/imports</stringProp><stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp><boolProp name="HTTPSampler.DO_MULTIPART_POST">true</boolProp></HTTPSamplerProxy>
@@ -124,11 +127,26 @@ vars.put('IMPORT_FILE', f.absolutePath)</stringProp></JSR223PreProcessor>
 <hashTree>
 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP status 200" enabled="true"><collectionProp name="Asserion.test_strings"><stringProp name="8517575375425352231">200</stringProp></collectionProp><stringProp name="Assertion.custom_message"/><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">33</intProp></ResponseAssertion>
 <hashTree/>
-<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Only own operations with correct status and count" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">def rows = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Only own operations with correct status, count and file flag" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">def rows = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
 String username = 'crud' + props.getProperty('lab.run') + '_' + (ctx.threadNum + 1)
 assert rows.size() == 2 &amp;&amp; rows.every { it.username == username }
-assert rows.find { it.id == vars.get('successImport') &amp;&amp; it.status == 'SUCCESS' &amp;&amp; it.added == 3 }
-assert rows.find { it.id &amp;&amp; it.status == 'FAILED' &amp;&amp; it.added == null }</stringProp></JSR223Assertion>
+def okRow = rows.find { it.id == vars.get('successImport') &amp;&amp; it.status == 'SUCCESS' &amp;&amp; it.added == 3 &amp;&amp; it.fileAvailable == true }
+def failRow = rows.find { it.id &amp;&amp; it.status == 'FAILED' &amp;&amp; it.added == null &amp;&amp; it.fileAvailable == false }
+assert okRow != null &amp;&amp; failRow != null
+vars.put('failedImport', failRow.id.toString())</stringProp></JSR223Assertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Download imported file from MinIO" enabled="true"><boolProp name="HTTPSampler.postBodyRaw">false</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="HTTPSampler.path">/routes/api/imports/${successImport}/file</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp><boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp></HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP status 200" enabled="true"><collectionProp name="Asserion.test_strings"><stringProp name="8517575375425352231">200</stringProp></collectionProp><stringProp name="Assertion.custom_message"/><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">33</intProp></ResponseAssertion>
+<hashTree/>
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Downloaded payload matches uploaded JSON" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">assert prev.responseDataAsString == vars.get('EXPECTED_IMPORT_JSON')
+assert prev.responseHeaders.toLowerCase(Locale.ROOT).contains('attachment;')</stringProp></JSR223Assertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Check rollback: failed import has no file in MinIO" enabled="true"><boolProp name="HTTPSampler.postBodyRaw">false</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="HTTPSampler.path">/routes/api/imports/${failedImport}/file</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp><boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp></HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP status 404" enabled="true"><collectionProp name="Asserion.test_strings"><stringProp name="3438550496468593993">404</stringProp></collectionProp><stringProp name="Assertion.custom_message"/><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">33</intProp></ResponseAssertion>
 <hashTree/>
 </hashTree>
 <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Delete route" enabled="true"><boolProp name="HTTPSampler.postBodyRaw">false</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="HTTPSampler.path">/routes/api/routes/${rid}?version=${rver}</stringProp><stringProp name="HTTPSampler.method">DELETE</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp><boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp></HTTPSamplerProxy>
@@ -286,7 +304,11 @@ def f = File.createTempFile('routelab-race-', '.json'); f.deleteOnExit()
 f.write(groovy.json.JsonOutput.toJson(rows), 'UTF-8')
 vars.put('IMPORT_FILE', f.absolutePath)</stringProp></JSR223PreProcessor>
 <hashTree/>
-<JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="count ok.import" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"/><stringProp name="filename"/><stringProp name="cacheKey">true</stringProp><stringProp name="script">if (prev.getResponseCode() == '201') { synchronized (props) { props.setProperty('ok.import', String.valueOf((props.getProperty('ok.import') ?: '0') as int + 1)) } }</stringProp></JSR223PostProcessor>
+<JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="count ok.import" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"/><stringProp name="filename"/><stringProp name="cacheKey">true</stringProp><stringProp name="script">if (prev.getResponseCode() == '201') {
+  def row = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
+  assert row.status == 'SUCCESS' &amp;&amp; row.added == 1 &amp;&amp; row.fileAvailable == true
+  synchronized (props) { props.setProperty('ok.import', String.valueOf((props.getProperty('ok.import') ?: '0') as int + 1)) }
+}</stringProp></JSR223PostProcessor>
 <hashTree/>
 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP status 201/409" enabled="true"><collectionProp name="Asserion.test_strings"><stringProp name="5529373083608967900">201</stringProp><stringProp name="3798137440114514678">409</stringProp></collectionProp><stringProp name="Assertion.custom_message"/><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">33</intProp></ResponseAssertion>
 <hashTree/>

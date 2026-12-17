@@ -143,6 +143,9 @@ check('coordinates race: exactly one 201', codes(res).count(201) == 1 and codes(
 imp = json.dumps([{'name': f'ir-{RUN}', 'coordinates': {'x': 321, 'y': 123}, 'to': {'x': 1, 'y': 1, 'z': 1, 'name': f'ir-loc-{RUN}'}, 'distance': 10, 'rating': 4}])
 res = race(6, lambda i: (a if i % 2 else b).upload(imp))
 check('concurrent identical imports: one 201', codes(res).count(201) == 1 and codes(res).count(409) == 5, codes(res))
+win_imp = next(body for code, body in res if code == 201)
+race_dl_code, race_dl_body, _ = boss.call_raw('GET', f"/imports/{win_imp['id']}/file")
+check('winning race import committed file to MinIO', win_imp.get('fileAvailable') is True and race_dl_code == 200 and race_dl_body == imp, race_dl_code)
 
 # 5. update / delete races on the same object
 r0 = a.call('POST', '/routes', {'name': f'shared-{RUN}', 'coordinatesId': cid, 'toId': lid, 'distance': 5, 'rating': 1})[1]
