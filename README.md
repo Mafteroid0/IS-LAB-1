@@ -12,73 +12,73 @@ P3319
 Spring Security (сессии), Bean Validation и Flyway. Фронтенд — статические файлы из
 `src/main/resources/static`.
 
-## Сборка и запуск
+## Быстрый запуск всего стенда через Docker Compose (рекомендуется для защиты)
 
-Требуются JDK 17+, PostgreSQL и S3-совместимое хранилище MinIO. Maven устанавливать не обязательно,
-если он есть в IDE. Все команды ниже выполняются из корня репозитория.
+В `docker-compose.yml` и `Dockerfile` уже прописаны и согласованы все переменные окружения для
+PostgreSQL 17, MinIO и приложения, включая стартовые учётные записи администраторов
+(`boss` и `labadmin` с паролем `password123`). Ручная настройка `env`-переменных не требуется:
 
-### 1. Запуск MinIO
-
-Через Docker Compose (предварительно задайте секретный ключ MinIO не короче 8 символов):
-
-```bash
-export MINIO_ACCESS_KEY=routelab
-export MINIO_SECRET_KEY='ваш-секретный-ключ-minio'
-docker compose up -d minio
+```powershell
+docker compose up -d --build
 ```
 
-Либо отдельным бинарным файлом `minio` (релиз `RELEASE.2025-09-07T16-13-09Z` из GitHub Releases `minio/minio`):
+После запуска доступны (только на `127.0.0.1`):
 
-```bash
-export MINIO_ROOT_USER=routelab
-export MINIO_ROOT_PASSWORD='ваш-секретный-ключ-minio'
-minio server .minio-data --address "127.0.0.1:9000" --console-address "127.0.0.1:9001"
-```
+- Приложение ИС «Маршруты»: <http://localhost:8080/routes/> (администратор: `boss` / `password123`, обычных пользователей можно зарегистрировать на экране входа);
+- Веб-консоль MinIO: <http://localhost:9001> (`routelab` / `routelab_s3_pass`, бакет `route-imports`);
+- S3 API MinIO: <http://localhost:9000>;
+- PostgreSQL стенда: `localhost:5433` (база `routes`, пользователь `routes`, пароль `routelab_db_pass`; порт `5433` выбран, чтобы не конфликтовать с локальной службой PostgreSQL на `5432`).
 
-Консоль MinIO доступна по адресу <http://localhost:9001>, S3 API — <http://localhost:9000>. Бакет
-(`route-imports` по умолчанию) создаётся приложением автоматически при первой операции импорта.
+### Команды для демонстрации сценариев на защите
 
-### 2. Настройка переменных окружения и запуск приложения
+1. **Логирование статистики L2 JPA Cache (Infinispan + Spring AOP)**:
+   - войдите под администратором (`boss` / `password123`), нажмите кнопку `Лог L2-кэша: выкл` в верхней панели и откройте любой маршрут дважды;
+   - посмотрите логи контейнера приложения:
+     ```powershell
+     docker compose logs -f app
+     ```
+2. **Отказ файлового хранилища (БД продолжает работать)**:
+   ```powershell
+   docker compose stop minio
+   # Попробуйте загрузить JSON-файл во вкладке «Импорт» -> HTTP 503, 0 маршрутов в БД, строка FAILED в истории
+   docker compose start minio
+   ```
+3. **Отказ БД (файловое хранилище продолжает работать)**:
+   ```powershell
+   docker compose stop postgres
+   # Попробуйте загрузить JSON-файл -> HTTP 503, staging-файл в MinIO автоматически удаляется (0 мусора в бакете)
+   docker compose start postgres
+   ```
+4. **Ошибка в бизнес-логике сервера (`RuntimeException` между запросами в разные источники данных)**:
+   ```powershell
+   $env:APP_IMPORT_FAIL_STAGE = 'AFTER_DB_PREPARE'
+   docker compose up -d app
+   # Попробуйте загрузить JSON-файл -> HTTP 500, полный откат и в PostgreSQL, и в MinIO
+   Remove-Item Env:APP_IMPORT_FAIL_STAGE
+   docker compose up -d app
+   ```
+5. **Полная остановка приложения и всех элементов окружения после демонстрации**:
+   ```powershell
+   docker compose down
+   ```
 
-Значения по умолчанию указаны в `src/main/resources/application.yml`:
+## Локальная сборка и запуск без контейнера приложения
 
-```bash
-export DB_HOST=localhost
-export DB_PORT=5432
-export DB_NAME=routes
-export DB_USER=routes
-export DB_PASSWORD='ваш-пароль'
-export DB_SCHEMA=public
-export DB_SSLMODE=disable
+Если требуется запускать JAR напрямую из IDE или терминала поверх контейнеров БД и MinIO:
 
-export MINIO_ENDPOINT=http://localhost:9000
-export MINIO_ACCESS_KEY=routelab
-export MINIO_SECRET_KEY='ваш-секретный-ключ-minio'
-export MINIO_BUCKET=route-imports
-export APP_ADMINS=admin,teacher
-```
-
-Для удалённого сервера БД задайте соответствующий `DB_SSLMODE` (например, `verify-full` при
-настроенных сертификатах). База и роль должны существовать; роль должна иметь права на создание
-объектов в указанной схеме.
-
-```bash
+```powershell
+docker compose up -d postgres minio
 mvn clean verify
+$env:DB_PORT = '5433'
+$env:DB_PASSWORD = 'routelab_db_pass'
+$env:MINIO_SECRET_KEY = 'routelab_s3_pass'
+$env:APP_ADMINS = 'boss,labadmin'
+$env:APP_ADMIN_PASSWORD = 'password123'
 java -jar target/routes.jar
 ```
 
-Приложение: <http://localhost:8080/routes/>. Порт можно изменить параметром `--server.port=8081`.
 Миграции Flyway (`V1`–`V4`) применяются **автоматически при старте** приложения до инициализации JPA,
 после чего Hibernate проверяет схему (`spring.jpa.hibernate.ddl-auto=validate`).
-
-### 3. Остановка приложения и окружения после демонстрации
-
-После завершения демонстрации остановите процесс Spring Boot (`Ctrl+C`), контейнер/процесс MinIO
-и локальный сервер БД:
-
-```bash
-docker compose down
-```
 
 ## Переход с существующей базы
 
@@ -142,13 +142,9 @@ cookie и пересоздаётся при входе. Запросы API, из
    после чего фиксируется транзакция PostgreSQL. При отказе MinIO, отказе БД или выбросе `RuntimeException`
    между обращениями к источникам данных изменения откатываются в обоих хранилищах.
 
-Для демонстрации сбоя бизнес-логики между запросами к разным источникам данных поддерживается переменная
-окружения `APP_IMPORT_FAIL_STAGE` (`NONE` по умолчанию; режимы `AFTER_STORAGE_PREPARE`,
-`AFTER_DB_PREPARE`, `AFTER_STORAGE_COMMIT`).
-
 Загруженные файлы успешных импортов доступны для скачивания из таблицы истории импорта (колонка «Файл»)
 и через `GET /api/imports/{id}/file`. Обычный пользователь видит и скачивает только свои файлы,
-администратор (`APP_ADMINS=admin,teacher`) — файлы всех пользователей.
+администратор — файлы всех пользователей.
 
 ## Нагрузочное тестирование и отчёты
 

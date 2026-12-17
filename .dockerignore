@@ -1,0 +1,8 @@
+target/
+.git/
+.idea/
+.minio-data/
+docs/
+jmeter/results/
+*.log
+*.iml

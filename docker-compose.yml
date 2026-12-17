@@ -1,21 +1,61 @@
 services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: route-lab-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-routes}
+      POSTGRES_USER: ${DB_USER:-routes}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-routelab_db_pass}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-routes} -d ${DB_NAME:-routes}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
   minio:
     image: minio/minio:RELEASE.2025-09-07T16-13-09Z
     container_name: route-lab-minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-routelab}
-      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?Задайте MINIO_SECRET_KEY (не менее 8 символов)}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-routelab_s3_pass}
     ports:
       - "127.0.0.1:${MINIO_PORT:-9000}:9000"
       - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
       - minio-data:/data
-    healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+
+  app:
+    build: .
+    container_name: route-lab-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-routes}
+      DB_USER: ${DB_USER:-routes}
+      DB_PASSWORD: ${DB_PASSWORD:-routelab_db_pass}
+      DB_SCHEMA: ${DB_SCHEMA:-public}
+      DB_SSLMODE: disable
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-routelab}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-routelab_s3_pass}
+      MINIO_BUCKET: ${MINIO_BUCKET:-route-imports}
+      APP_ADMINS: ${APP_ADMINS:-boss,labadmin}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-password123}
+      APP_CACHE_STATS_LOGGING: ${APP_CACHE_STATS_LOGGING:-false}
+      APP_IMPORT_FAIL_STAGE: ${APP_IMPORT_FAIL_STAGE:-NONE}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
 
 volumes:
+  postgres-data:
   minio-data:
