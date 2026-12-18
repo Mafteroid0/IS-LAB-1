@@ -31,6 +31,33 @@ export async function upload(path, file) {
   return result;
 }
 
+export async function downloadFile(path, fallbackName = 'import.json') {
+  const response = await fetch(`api${path}`, {
+    method: 'GET',
+    credentials: 'same-origin',
+    headers: { 'X-Requested-With': 'RouteLab' }
+  });
+  if (!response.ok) {
+    let message = 'Не удалось скачать файл';
+    try {
+      const body = await response.json();
+      if (body?.message) message = body.message;
+    } catch (_) { /* ответ без JSON */ }
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fallbackName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const escape =value => String(value ?? '—').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);

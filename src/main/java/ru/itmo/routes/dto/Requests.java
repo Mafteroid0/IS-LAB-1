@@ -72,4 +72,9 @@ public final class Requests {
         @NotNull @Size(min = 8, max = 128, message = "Пароль: от 8 до 128 символов")
         public String password;
     }
+
+    public static class CacheLoggingInput {
+        @NotNull
+        public Boolean enabled;
+    }
 }

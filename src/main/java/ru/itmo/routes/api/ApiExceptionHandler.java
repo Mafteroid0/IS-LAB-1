@@ -39,6 +39,10 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         if (cause instanceof ConflictException) return reply(409, cause.getMessage());
         if (cause instanceof UnauthorizedException) return reply(401, cause.getMessage());
         if (cause instanceof ConstraintViolationException validation) return validation(validation);
+        if (cause instanceof StorageUnavailableException) {
+            ErrorResponses.log(cause);
+            return reply(503, cause.getMessage());
+        }
         if (cause instanceof DatabaseUnavailableException) {
             ErrorResponses.log(cause);
             return reply(503, cause.getMessage());

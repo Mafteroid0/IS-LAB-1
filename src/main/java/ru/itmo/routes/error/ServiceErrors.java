@@ -1,5 +1,9 @@
 package ru.itmo.routes.error;
 
+import com.alibaba.druid.pool.DataSourceClosedException;
+import com.alibaba.druid.pool.DataSourceDisableException;
+import com.alibaba.druid.pool.DataSourceNotAvailableException;
+import com.alibaba.druid.pool.GetConnectionTimeoutException;
 import jakarta.persistence.LockTimeoutException;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PersistenceException;
@@ -32,6 +36,7 @@ public final class ServiceErrors {
         List<Throwable> causes = causes(error);
         for (Throwable cause : causes) {
             if (cause instanceof BusinessException business) return business;
+            if (cause instanceof StorageUnavailableException storage) return storage;
             if (cause instanceof DatabaseException database) return database;
             if (cause instanceof ConstraintViolationException validation) return validation;
         }
@@ -60,7 +65,11 @@ public final class ServiceErrors {
         }
         if (causes.stream().anyMatch(c -> c instanceof DataAccessResourceFailureException
                 || c instanceof CannotGetJdbcConnectionException
-                || c instanceof CannotCreateTransactionException)) {
+                || c instanceof CannotCreateTransactionException
+                || c instanceof GetConnectionTimeoutException
+                || c instanceof DataSourceNotAvailableException
+                || c instanceof DataSourceClosedException
+                || c instanceof DataSourceDisableException)) {
             return new DatabaseUnavailableException(error);
         }
         if (causes.stream().anyMatch(c -> c instanceof DataIntegrityViolationException)) {
