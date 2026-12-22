@@ -26,6 +26,12 @@ public class ImportRecord {
     @Column(name = "added_count")
     private Integer addedCount;
 
+    @Column(name = "file_name", length = 255)
+    private String fileName;
+
+    @Column(name = "file_key", length = 255)
+    private String fileKey;
+
     @Column(columnDefinition = "text")
     private String message;
 
@@ -35,19 +41,30 @@ public class ImportRecord {
     protected ImportRecord() {
     }
 
-    private ImportRecord(String username, String status, Integer addedCount, String message) {
+    private ImportRecord(String username, String status, Integer addedCount,
+                         String fileName, String fileKey, String message) {
         this.username = username;
         this.status = status;
         this.addedCount = addedCount;
+        this.fileName = fileName;
+        this.fileKey = fileKey;
         this.message = message;
     }
 
+    public static ImportRecord success(String username, int added, String fileName, String fileKey) {
+        return new ImportRecord(username, SUCCESS, added, fileName, fileKey, null);
+    }
+
     public static ImportRecord success(String username, int added) {
-        return new ImportRecord(username, SUCCESS, added, null);
+        return new ImportRecord(username, SUCCESS, added, null, null, null);
+    }
+
+    public static ImportRecord failed(String username, String fileName, String message) {
+        return new ImportRecord(username, FAILED, null, fileName, null, message);
     }
 
     public static ImportRecord failed(String username, String message) {
-        return new ImportRecord(username, FAILED, null, message);
+        return new ImportRecord(username, FAILED, null, null, null, message);
     }
 
     @PrePersist
@@ -69,6 +86,18 @@ public class ImportRecord {
 
     public Integer getAddedCount() {
         return addedCount;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public String getFileKey() {
+        return fileKey;
+    }
+
+    public boolean hasFile() {
+        return fileKey != null && !fileKey.isBlank();
     }
 
     public String getMessage() {

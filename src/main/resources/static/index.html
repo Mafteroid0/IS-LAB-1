@@ -32,7 +32,7 @@
       <div class="account"><span id="username"></span><button id="logout" class="plain">Выйти</button></div>
     </header>
     <main>
-      <div class="sync-line"><span id="sync-status">Подключение…</span><button class="plain" id="refresh">Обновить</button></div>
+      <div class="sync-line"><span id="sync-status">Подключение…</span><button class="plain" id="cache-log-toggle" type="button">Лог L2-кэша: выкл</button><button class="plain" id="refresh">Обновить</button></div>
       <div id="notice" role="status" hidden></div>
       <section id="routes-section">
         <div class="section-heading"><div><p class="eyebrow">ОБЩИЙ РЕЕСТР</p><h1>Маршруты</h1></div><button id="new-route">+ Добавить маршрут</button></div>
@@ -60,7 +60,7 @@
         <div class="section-heading"><div><p class="eyebrow">МАССОВОЕ ДОБАВЛЕНИЕ</p><h1>Импорт маршрутов</h1></div></div>
         <form id="import-form" class="operation-card import-card">
           <h2>Загрузить файл</h2>
-          <p>JSON-массив маршрутов. Координаты и локации задаются внутри записи маршрута. Импорт выполняется целиком: при любой ошибке не будет создан ни один объект.</p>
+          <p>JSON-массив маршрутов. Координаты и локации задаются внутри записи маршрута. Файл и маршруты сохраняются транзакционно (2PC в PostgreSQL и MinIO): при любой ошибке изменения откатываются в обоих хранилищах.</p>
           <label>Файл (.json, до 5 МБ, до 1000 записей)<input name="file" type="file" accept=".json,application/json" required></label>
           <details><summary>Формат файла</summary><pre>[
   {

@@ -3,10 +3,14 @@ package ru.itmo.routes.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import ru.itmo.routes.validation.Finite;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Check;
 
 @Entity
 @Table(name = "rl_coordinates")
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "coordinates")
 @Check(constraints = "id > 0 and x > '-Infinity'::real and x < 'Infinity'::real and y > '-Infinity'::real and y < 'Infinity'::real")
 public class Coordinates {
     @Id

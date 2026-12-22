@@ -1,7 +1,7 @@
-import { api, upload, escape as e, positiveLong } from './api.js';
+import { api, upload, downloadFile, escape as e, positiveLong } from './api.js';
 
 const $ = selector => document.querySelector(selector);
-const state = { page: 0, size: 10, sort: 'id', direction: 'asc', filters: {}, coordinates: [], locations: [], user: null, revision: null, modal: null, query: null, syncing: false, tableRequest: 0 };
+const state = { page: 0, size: 10, sort: 'id', direction: 'asc', filters: {}, coordinates: [], locations: [], user: null, revision: null, modal: null, query: null, syncing: false, tableRequest: 0, cacheLogging: false };
 const labels = { id: 'ID', name: 'Название', coordinates: 'Координаты', creationDate: 'Дата создания', from: 'Отправление', to: 'Назначение', distance: 'Расстояние', rating: 'Рейтинг' };
 const date = value => new Date(value + 'Z').toLocaleString('ru-RU');
 const locationText = value => value ? `#${value.id} · ${value.name} (${value.x}; ${value.y}; ${value.z})` : 'Не указано';
@@ -253,6 +253,26 @@ async function setQuery(path, title, kind = 'list') {
   await loadOperation();
 }
 
+async function loadCacheStatus() {
+  const status = await api('/cache/logging');
+  renderCacheStatus(status);
+}
+
+function renderCacheStatus(status) {
+  state.cacheLogging = Boolean(status.enabled);
+  const toggle = $('#cache-log-toggle');
+  toggle.textContent = `Лог L2-кэша: ${state.cacheLogging ? 'вкл' : 'выкл'} (hits: ${status.hits}, misses: ${status.misses})`;
+  toggle.classList.toggle('active-toggle', state.cacheLogging);
+  toggle.disabled = !state.admin;
+  toggle.title = state.admin ? 'Переключить логирование статистики L2 JPA Cache' : 'Изменение доступно администратору (APP_ADMINS)';
+}
+
+async function toggleCacheLogging() {
+  const updated = await api('/cache/logging', 'PUT', { enabled: !state.cacheLogging });
+  renderCacheStatus(updated);
+  notify(`Логирование статистики L2 JPA Cache ${updated.enabled ? 'включено' : 'отключено'}`);
+}
+
 async function sync(force = false) {
   if (!state.user || state.syncing) return;
   state.syncing = true;
@@ -263,6 +283,7 @@ async function sync(force = false) {
       await refreshModal();
       state.revision = result.revision;
     }
+    await loadCacheStatus();
     if (!$('#imports-section').hidden && !importPages.loading && (force || importPages.cursors.length === 1)) {
       await loadImports();
     }
@@ -295,9 +316,11 @@ async function loadImports(cursors = importPages.cursors) {
   older.dataset.before = items.at(-1)?.id ?? '';
   $('#imports-newer').disabled = cursors.length === 1;
   $('#import-scope').textContent = state.admin ? '· все пользователи' : '· только ваши операции';
-  $('#imports-table').innerHTML = items.length ? `<table><thead><tr><th>ID операции</th><th>Статус</th><th>Пользователь</th><th>Добавлено объектов</th><th>Время</th><th>Сообщение</th></tr></thead><tbody>${items.map(item => `<tr>
+  $('#imports-table').innerHTML = items.length ? `<table><thead><tr><th>ID операции</th><th>Статус</th><th>Пользователь</th><th>Добавлено объектов</th><th>Файл</th><th>Время</th><th>Сообщение</th></tr></thead><tbody>${items.map(item => `<tr>
     <td>${e(item.id)}</td><td>${e(importStatus[item.status] || item.status)}</td><td>${e(item.username)}</td>
-    <td>${item.status === 'SUCCESS' ? e(item.added) : '—'}</td><td>${e(date(item.createdAt))}</td><td>${e(item.message)}</td>
+    <td>${item.status === 'SUCCESS' ? e(item.added) : '—'}</td>
+    <td>${item.fileAvailable ? `<button type="button" class="link" data-download-import="${e(item.id)}" data-filename="${e(item.fileName || `import-${item.id}.json`)}">Скачать (${e(item.fileName || 'import.json')})</button>` : '—'}</td>
+    <td>${e(date(item.createdAt))}</td><td>${e(item.message)}</td>
   </tr>`).join('')}</tbody></table>` : '<div class="empty">Операций импорта пока нет</div>';
 }
 
@@ -362,6 +385,7 @@ $('#import-form').addEventListener('submit', event => {
 $('#imports-older').onclick = event => run(() => loadImports([...importPages.cursors, event.target.dataset.before]));
 $('#imports-newer').onclick = () => run(() => loadImports(importPages.cursors.slice(0, -1)));
 $('#logout').onclick =() => run(async () => { await api('/auth/logout', 'POST'); showAuth(); });
+$('#cache-log-toggle').onclick = () => run(toggleCacheLogging);
 $('#refresh').onclick = () => sync(true);
 $('#close-modal').onclick = closeModal;
 $('#modal').addEventListener('close', () => { state.modal = null; });
@@ -388,6 +412,7 @@ document.addEventListener('click', event => {
     if (data.delete) await deleteRoute(data.delete);
     if (data.referenceEdit) editReference(data.resource, data.referenceEdit);
     if (data.referenceDelete) await deleteReference(data.resource, data.referenceDelete);
+    if (data.downloadImport) await downloadFile(`/imports/${positiveLong(data.downloadImport)}/file`, data.filename);
     if (data.sort) {
       state.direction = state.sort === data.sort && state.direction === 'asc' ? 'desc' : 'asc';
       state.sort = data.sort; state.page = 0; await loadRoutes();

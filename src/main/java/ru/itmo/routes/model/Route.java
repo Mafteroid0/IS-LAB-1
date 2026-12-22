@@ -3,6 +3,8 @@ package ru.itmo.routes.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import ru.itmo.routes.validation.Finite;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Check;
 import jakarta.validation.Valid;
 import java.time.LocalDateTime;
@@ -11,6 +13,8 @@ import java.time.temporal.ChronoUnit;
 
 @Entity
 @Table(name = "rl_route")
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "routes")
 @Check(constraints = "id > 0 and name ~ '[^[:space:]]' and distance > 1 and distance < 'Infinity'::real and rating > 0 and rating < 'Infinity'::real")
 public class Route {
     @Id

@@ -16,12 +16,16 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.mock.web.MockMultipartFile;
+import ru.itmo.routes.cache.L2CacheStatsService;
+import ru.itmo.routes.dto.Views.CacheStatsView;
 import ru.itmo.routes.dto.Views.ImportView;
 import ru.itmo.routes.error.ConflictException;
 import ru.itmo.routes.error.ImportRejectedException;
 import ru.itmo.routes.error.InvalidInputException;
+import ru.itmo.routes.error.StorageUnavailableException;
 import ru.itmo.routes.security.Roles;
 import ru.itmo.routes.service.ImportService;
+import ru.itmo.routes.storage.ImportStorage.StoredFile;
 import java.util.List;
 import java.util.Map;
 import ru.itmo.routes.error.ResourceNotFoundException;
@@ -44,7 +48,8 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {RouteController.class, AuthController.class, StateController.class, ImportController.class},
+@WebMvcTest(controllers = {RouteController.class, AuthController.class, StateController.class, ImportController.class,
+        CacheController.class},
         properties = "app.admins=admin")
 @Import({SecurityConfig.class, AccountUserDetailsService.class, Roles.class})
 @ImportAutoConfiguration(MessageSourceAutoConfiguration.class)
@@ -55,6 +60,7 @@ class ApiWebTest {
     @MockitoBean WriteCoordinator changes;
     @MockitoBean AccountRepository accounts;
     @MockitoBean ImportService imports;
+    @MockitoBean L2CacheStatsService cacheStats;
 
     private static MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {
         return request.header("X-Requested-With", "RouteLab").contentType(MediaType.APPLICATION_JSON).content(body);
@@ -204,28 +210,48 @@ class ApiWebTest {
     @Test
     @WithMockUser(username = "alice")
     void uploadsImportFileAndReturnsHistoryRow() throws Exception {
-        when(imports.run(eq("alice"), any())).thenReturn(
-                new ImportView("7", "SUCCESS", "alice", 3, null, "2026-01-01T00:00:00"));
+        when(imports.run(eq("alice"), eq("routes.json"), any())).thenReturn(
+                new ImportView("7", "SUCCESS", "alice", 3, null, "2026-01-01T00:00:00", "routes.json", true));
         mvc.perform(multipart("/api/imports").file(file("[]")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value("7"))
-                .andExpect(jsonPath("$.added").value(3));
+                .andExpect(jsonPath("$.added").value(3))
+                .andExpect(jsonPath("$.fileName").value("routes.json"))
+                .andExpect(jsonPath("$.fileAvailable").value(true));
     }
 
     @Test
     @WithMockUser(username = "alice")
     void reportsRejectedImportFieldsAndEmptyFile() throws Exception {
-        when(imports.run(eq("alice"), any())).thenThrow(new ImportRejectedException("Импорт отклонён",
+        when(imports.run(eq("alice"), eq("routes.json"), any())).thenThrow(new ImportRejectedException("Импорт отклонён",
                 Map.of("запись 2: name", "Укажите название маршрута")));
         mvc.perform(multipart("/api/imports").file(file("[{}]")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Импорт отклонён"))
                 .andExpect(jsonPath("$.fields['запись 2: name']").value("Укажите название маршрута"));
-        when(imports.run(eq("alice"), eq(new byte[0])))
+        when(imports.run(eq("alice"), eq("routes.json"), eq(new byte[0])))
                 .thenThrow(new InvalidInputException("Выберите непустой файл"));
         mvc.perform(multipart("/api/imports").file(file("")).header("X-Requested-With", "RouteLab"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Выберите непустой файл"));
+    }
+
+    @Test
+    @WithMockUser(username = "alice")
+    void downloadsImportFileAndMapsStorageUnavailabilityTo503() throws Exception {
+        when(imports.download(7L, "alice", false))
+                .thenReturn(new StoredFile("маршруты.json", "[{\"name\":\"A\"}]".getBytes()));
+        mvc.perform(get("/api/imports/7/file"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(header().string("Content-Disposition", containsString("attachment")))
+                .andExpect(content().string("[{\"name\":\"A\"}]"));
+
+        when(imports.download(8L, "alice", false))
+                .thenThrow(new StorageUnavailableException(new RuntimeException("minio offline")));
+        mvc.perform(get("/api/imports/8/file"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.message").value("Файловое хранилище временно недоступно"));
     }
 
     @Test
@@ -243,7 +269,7 @@ class ApiWebTest {
     @WithMockUser(username = "alice")
     void ordinaryUserAsksForOwnHistoryOnly() throws Exception {
         when(imports.history("alice", false, Long.MAX_VALUE)).thenReturn(List.of(
-                new ImportView("1", "FAILED", "alice", null, "ошибка", "2026-01-01T00:00:00")));
+                new ImportView("1", "FAILED", "alice", null, "ошибка", "2026-01-01T00:00:00", "routes.json", false)));
         mvc.perform(get("/api/imports")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].username").value("alice"))
                 .andExpect(jsonPath("$[0].added").doesNotExist());
@@ -277,5 +303,37 @@ class ApiWebTest {
         when(changes.revision()).thenReturn("12");
         mvc.perform(get("/api/state")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.revision").value("12"));
+    }
+
+    @Test
+    @WithMockUser
+    void regularUserCanReadCacheStatisticsButCannotToggleServerWideLogging() throws Exception {
+        when(cacheStats.status()).thenReturn(new CacheStatsView(false, 5, 2, 2));
+        mvc.perform(get("/api/cache/logging"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(false))
+                .andExpect(jsonPath("$.hits").value(5))
+                .andExpect(jsonPath("$.misses").value(2));
+
+        mvc.perform(json(put("/api/cache/logging"), "{\"enabled\":true}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.message").value("Доступ запрещён"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void administratorTogglesL2CacheStatisticsLoggingAndValidatesInput() throws Exception {
+        when(cacheStats.setLoggingEnabled(true)).thenReturn(new CacheStatsView(true, 5, 2, 2));
+        mvc.perform(json(put("/api/cache/logging"), "{\"enabled\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true));
+        verify(cacheStats).setLoggingEnabled(true);
+
+        mvc.perform(json(put("/api/cache/logging"), "{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.enabled").value("Поле обязательно"));
+
+        mvc.perform(put("/api/cache/logging").contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(status().isForbidden());
     }
 }
